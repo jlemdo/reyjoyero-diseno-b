@@ -1,0 +1,642 @@
+<title>Rey Joyero — Calibre 18k</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   EL REY JOYERO · DISEÑO B — URBANO MODERNO
+   3 paletas intercambiables · Denso, modular, alto contraste
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ---------- PALETA 1 · ORO REAL ---------- */
+:root,
+[data-palette="oro"] {
+  --ground:      #0a0a0a;
+  --panel:       #131313;
+  --panel-2:     #1b1a17;
+  --accent:      #c9a227;
+  --accent-hi:   #f0cf5a;
+  --accent-lo:   #7d6323;
+  --ink:         #ffffff;
+  --ink-mute:    #8f8b82;
+  --line:        #2a2823;
+  --line-hot:    #c9a227;
+  --sale:        #ff5c35;
+  --ok:          #4ea672;
+  --chip:        #201e1a;
+}
+/* ---------- PALETA 2 · ÓNIX & CHAMPAGNE ---------- */
+[data-palette="onix"] {
+  --ground:      #0c0e11;
+  --panel:       #14171c;
+  --panel-2:     #1c2027;
+  --accent:      #d4c9a8;
+  --accent-hi:   #f2ebd6;
+  --accent-lo:   #857c63;
+  --ink:         #ffffff;
+  --ink-mute:    #868d98;
+  --line:        #262b33;
+  --line-hot:    #d4c9a8;
+  --sale:        #e0703f;
+  --ok:          #4ea672;
+  --chip:        #1e232a;
+}
+/* ---------- PALETA 3 · CACAO & ORO ROSA ---------- */
+[data-palette="cacao"] {
+  --ground:      #120c0a;
+  --panel:       #1c1411;
+  --panel-2:     #251a16;
+  --accent:      #c98b6b;
+  --accent-hi:   #edb694;
+  --accent-lo:   #7e553f;
+  --ink:         #ffffff;
+  --ink-mute:    #9c8880;
+  --line:        #33231d;
+  --line-hot:    #c98b6b;
+  --sale:        #e07a4a;
+  --ok:          #5fa87c;
+  --chip:        #261a15;
+}
+
+*,*::before,*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: 'Barlow', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background .45s ease;
+  overflow-x: hidden;
+}
+
+h1,h2,h3,.display {
+  font-family: 'Archivo Black', 'Arial Black', 'Helvetica Neue', Impact, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+  line-height: .92;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.kicker {
+  font-size: .64rem; font-weight: 700; letter-spacing: .26em;
+  text-transform: uppercase; color: var(--accent);
+}
+.wrap { width: min(1340px, 94vw); margin-inline: auto; }
+
+/* ═══════════ SELECTOR DE PALETAS ═══════════ */
+.pbar {
+  position: fixed; top:0; left:0; right:0; z-index: 999;
+  display: flex; align-items: center; justify-content: center; gap: 1.2rem;
+  padding: .5rem 1rem; background: #000; border-bottom: 2px solid var(--accent);
+  flex-wrap: wrap;
+}
+.pbar__l { font-size: .58rem; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--ink-mute); }
+.sw-row { display: flex; gap: .4rem; }
+.sw {
+  width: 30px; height: 30px; border: 2px solid #333; cursor: pointer; padding: 0;
+  transition: transform .2s, border-color .2s;
+}
+.sw:hover { transform: translateY(-2px); }
+.sw[aria-pressed="true"] { border-color: currentColor; transform: translateY(-2px); }
+.sw:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sw-oro   { background: linear-gradient(135deg,#0a0a0a 50%,#c9a227 50%); color:#c9a227; }
+.sw-onix  { background: linear-gradient(135deg,#0c0e11 50%,#d4c9a8 50%); color:#d4c9a8; }
+.sw-cacao { background: linear-gradient(135deg,#120c0a 50%,#c98b6b 50%); color:#c98b6b; }
+.pname { font-size: .62rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); min-width: 132px; }
+
+/* ═══════════ TICKER ═══════════ */
+.ticker {
+  margin-top: 46px; background: var(--accent); color: #000;
+  overflow: hidden; white-space: nowrap; padding: .5rem 0;
+  font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
+}
+.ticker__track { display: inline-flex; gap: 3rem; animation: slide 26s linear infinite; }
+.ticker__track span::before { content: '◆'; margin-right: 3rem; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ═══════════ HEADER ═══════════ */
+.hd {
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  padding: 1.1rem 0; border-bottom: 1px solid var(--line); position: relative;
+}
+.logo { font-family: 'Archivo Black', Arial Black, sans-serif; font-size: 1.4rem; text-transform: uppercase; letter-spacing: -.03em; }
+.logo span { color: var(--accent); }
+.mnav { display: flex; gap: 1.5rem; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.mnav a { color: var(--ink); text-decoration: none; position: relative; padding-bottom: 3px; white-space: nowrap; }
+.mnav a::after { content:''; position:absolute; left:0; bottom:0; width:0; height:2px; background: var(--accent); transition: width .25s; }
+.mnav a:hover::after { width: 100%; }
+.hd__r { display: flex; gap: 1rem; align-items: center; font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.bag { background: var(--accent); color:#000; padding: .5rem 1rem; cursor: pointer; }
+
+/* ═══════════ HERO ═══════════ */
+.hero { position: relative; padding: 0; border-bottom: 1px solid var(--line); }
+.hero__in { display: grid; grid-template-columns: 1fr 1fr; min-height: 78vh; }
+.hero__l { padding: 4rem 0 4rem; display: flex; flex-direction: column; justify-content: center; }
+.hero h1 { font-size: clamp(3rem, 8vw, 7.2rem); }
+.hero h1 .out {
+  -webkit-text-stroke: 2px var(--accent); color: transparent;
+  display: block;
+}
+.hero__sub { color: var(--ink-mute); max-width: 42ch; margin: 1.6rem 0 0; font-size: 1.02rem; }
+.hero__cta { display: flex; gap: .8rem; margin-top: 2.2rem; flex-wrap: wrap; }
+.hero__r { position: relative; }
+.hero__r img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__stat {
+  position: absolute; right: 0; bottom: 0; z-index: 3;
+  background: var(--accent); color: #000; padding: 1.1rem 1.6rem;
+  display: flex; gap: 1.8rem;
+}
+.hero__stat b { display: block; font-family: 'Archivo Black',sans-serif; font-size: 1.5rem; line-height: 1; }
+.hero__stat small { font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: 1rem 2rem; font-family: inherit; font-size: .76rem; font-weight: 800;
+  letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
+  border: 2px solid var(--accent); background: var(--accent); color: #000;
+  cursor: pointer; transition: background .2s, color .2s, transform .15s;
+}
+.btn:hover { background: var(--accent-hi); border-color: var(--accent-hi); transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--accent-lo); }
+.btn--o { background: transparent; color: var(--accent); }
+.btn--o:hover { background: var(--accent); color:#000; }
+.btn--w { width: 100%; }
+
+/* ═══════════ MARQUEE DE CONFIANZA ═══════════ */
+.strip { display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 1px solid var(--line); }
+.strip div { padding: 1.5rem 1.2rem; border-right: 1px solid var(--line); }
+.strip div:last-child { border-right: 0; }
+.strip b { display:block; font-family:'Archivo Black',sans-serif; font-size:.9rem; text-transform: uppercase; margin-bottom:.2rem; }
+.strip small { color: var(--ink-mute); font-size: .78rem; }
+
+/* ═══════════ SECCIONES ═══════════ */
+section { padding: 4.5rem 0; }
+.sh { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 2.2rem; flex-wrap: wrap; }
+.sh h2 { font-size: clamp(1.9rem,4vw,3rem); }
+.sh a { color: var(--accent); text-decoration: none; font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+
+/* ═══════════ PRODUCTOS ═══════════ */
+.grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.card { background: var(--ground); text-decoration: none; color: inherit; display: block; position: relative; transition: background .25s; }
+.card:hover { background: var(--panel); }
+.card__m { position: relative; overflow: hidden; aspect-ratio: 1; background: var(--panel-2); }
+.card__m img { width:100%; height:100%; object-fit: cover; transition: transform .5s ease; }
+.card:hover .card__m img { transform: scale(1.06); }
+.tag {
+  position: absolute; top: 0; left: 0; z-index: 2;
+  background: var(--sale); color: #fff; font-size: .6rem; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase; padding: .3rem .6rem;
+}
+.tag--new { background: var(--accent); color: #000; }
+.card__b { padding: .95rem 1rem 1.2rem; }
+.card__n { font-size: .85rem; font-weight: 600; margin-bottom: .4rem; line-height: 1.3; }
+.card__p { display: flex; align-items: baseline; gap: .5rem; font-variant-numeric: tabular-nums; }
+.card__p b { font-family: 'Archivo Black',sans-serif; font-size: 1.05rem; color: var(--accent); }
+.card__p s { color: var(--ink-mute); font-size: .8rem; }
+.card__r { font-size: .7rem; color: var(--accent); margin-top: .35rem; }
+.card__r span { color: var(--ink-mute); }
+.qadd {
+  position: absolute; inset: auto 0 0 0; background: var(--accent); color:#000; border:0;
+  font-family: inherit; font-size: .68rem; font-weight: 800; letter-spacing: .14em;
+  text-transform: uppercase; padding: .75rem; cursor: pointer;
+  transform: translateY(100%); transition: transform .28s ease;
+}
+.card:hover .qadd { transform: translateY(0); }
+
+
+/* TABS DE COLECCIONES */
+.tabnav { display:flex; gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:2rem; flex-wrap:wrap; }
+.tabnav button {
+  flex:1; min-width:130px; background:var(--ground); border:0; color:var(--ink-mute);
+  font-family:'Archivo Black',sans-serif; font-size:.82rem; text-transform:uppercase;
+  padding:1rem .8rem; cursor:pointer; transition:.2s;
+}
+.tabnav button:hover { color:var(--ink); background:var(--panel); }
+.tabnav button[aria-pressed="true"] { background:var(--accent); color:#000; }
+.tabpane { display:none; }
+.tabpane.on { display:block; }
+
+/* CATEGORIAS */
+.cats { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.cat { position: relative; overflow: hidden; min-height: 320px; text-decoration: none; display: block; background: var(--panel); }
+.cat:first-child { grid-row: span 2; }
+.cat img { width:100%; height:100%; object-fit: cover; position: absolute; inset:0; transition: transform .6s; }
+.cat:hover img { transform: scale(1.05); }
+.cat::after { content:''; position:absolute; inset:0; background: linear-gradient(to top, rgba(0,0,0,.9), transparent 65%); }
+.cat__t { position: absolute; left: 1.3rem; bottom: 1.2rem; z-index: 2; }
+.cat__t h3 { font-size: 1.5rem; color:#fff; }
+.cat__t span { font-size: .62rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+
+/* ═══════════ UGC ═══════════ */
+.ugc-row { display: grid; grid-template-columns: repeat(5,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.ugc { position: relative; aspect-ratio: 9/16; overflow: hidden; background: var(--panel-2); cursor: pointer; }
+.ugc img { width:100%; height:100%; object-fit: cover; transition: transform .5s; }
+.ugc:hover img { transform: scale(1.05); }
+.ugc__ov { position:absolute; inset:0; display:grid; place-items:center; background: linear-gradient(to top, rgba(0,0,0,.7), transparent 55%); }
+.ugc__ov i {
+  width: 44px; height: 44px; border: 2px solid var(--accent); color: var(--accent);
+  display: grid; place-items: center; font-style: normal; font-size: .68rem; padding-left: 3px;
+  background: rgba(0,0,0,.4);
+}
+.ugc__u { position: absolute; left:.6rem; bottom:.6rem; z-index:2; color:#fff; font-size:.66rem; font-weight:700; }
+
+/* ═══════════ COMPARATIVA ═══════════ */
+.vs { background: var(--panel); border: 1px solid var(--line); }
+.vs__row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; border-bottom: 1px solid var(--line); }
+.vs__row:last-child { border-bottom: 0; }
+.vs__row > div { padding: 1rem 1.2rem; font-size: .88rem; border-right: 1px solid var(--line); }
+.vs__row > div:last-child { border-right: 0; }
+.vs__head > div { font-family:'Archivo Black',sans-serif; font-size:.78rem; text-transform: uppercase; background: var(--panel-2); }
+.vs__head > div:nth-child(2) { color: var(--accent); }
+.yes { color: var(--ok); font-weight: 700; }
+.no  { color: var(--ink-mute); }
+
+/* ═══════════ PRODUCTO ═══════════ */
+.pdp { display: grid; grid-template-columns: 1.1fr .9fr; gap: 0; border: 1px solid var(--line); }
+.pdp__gal { border-right: 1px solid var(--line); }
+.pdp__hero { position: relative; background: var(--panel-2); }
+.pdp__hero img { width:100%; aspect-ratio: 1/1.05; object-fit: cover; display: block; }
+.pdp__strip { display: grid; grid-template-columns: repeat(4,1fr); gap:1px; background: var(--line); border-top: 1px solid var(--line); }
+.pdp__strip img { width:100%; aspect-ratio:1; object-fit: cover; cursor: pointer; opacity:.5; transition: opacity .2s; display:block; background: var(--panel-2); }
+.pdp__strip img:hover, .pdp__strip img.on { opacity: 1; }
+.pdp__info { padding: 2.2rem; }
+.pdp__info h1 { font-size: clamp(1.9rem,3.6vw,2.9rem); margin: .5rem 0 .8rem; }
+.rate { display: flex; gap: .5rem; align-items: center; font-size: .8rem; color: var(--accent); }
+.rate span { color: var(--ink-mute); }
+.price { display: flex; align-items: baseline; gap: .8rem; margin: 1.4rem 0; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.price b { font-family:'Archivo Black',sans-serif; font-size: 2.4rem; color: var(--accent); }
+.price s { color: var(--ink-mute); font-size: 1rem; }
+.price em { font-style: normal; background: var(--sale); color:#fff; font-size:.66rem; font-weight:800; letter-spacing:.1em; padding:.3rem .6rem; text-transform: uppercase; }
+.ol { font-size: .68rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); margin: 1.5rem 0 .6rem; }
+.opts { display: flex; gap: .5rem; flex-wrap: wrap; }
+.opt {
+  padding: .7rem 1.2rem; border: 2px solid var(--line); background: var(--chip); color: var(--ink);
+  font-family: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; transition: .2s;
+}
+.opt:hover { border-color: var(--accent); }
+.opt[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #000; }
+.buy { display: grid; gap: .6rem; margin-top: 1.8rem; }
+.msi { border: 2px solid var(--accent); background: var(--chip); padding: .9rem 1.1rem; margin-top: 1.1rem; font-size: .86rem; display:flex; gap:.8rem; align-items:center; }
+.msi b { color: var(--accent); }
+.tgrid { display: grid; grid-template-columns: repeat(2,1fr); gap:1px; background: var(--line); border: 1px solid var(--line); margin-top: 1.5rem; }
+.tgrid div { background: var(--ground); padding: .9rem; font-size: .78rem; color: var(--ink-mute); }
+.tgrid b { display:block; color: var(--ink); font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing:.06em; margin-bottom:.15rem; }
+
+details.ac { border-top: 1px solid var(--line); }
+details.ac summary {
+  cursor:pointer; padding: 1rem 0; list-style: none; display:flex;
+  justify-content: space-between; align-items:center;
+  font-size:.76rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+}
+details.ac summary::-webkit-details-marker { display:none; }
+details.ac summary::after { content:'+'; color: var(--accent); font-size:1.1rem; }
+details.ac[open] summary::after { content:'−'; }
+details.ac p { color: var(--ink-mute); margin:0; padding-bottom: 1rem; font-size:.88rem; }
+
+/* ═══════════ COLECCIÓN ═══════════ */
+.ch { padding: 3rem 0 1.6rem; }
+.ch h1 { font-size: clamp(2.4rem,6vw,4.6rem); }
+.ch p { color: var(--ink-mute); max-width: 58ch; margin-top: .8rem; }
+.fbar { display:flex; justify-content: space-between; gap:1rem; padding: 1rem 0; border-block: 1px solid var(--line); flex-wrap: wrap; }
+.chips { display:flex; gap:.4rem; flex-wrap: wrap; }
+.chip {
+  padding:.5rem 1rem; border:1px solid var(--line); background: var(--chip); color: var(--ink-mute);
+  font-family:inherit; font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:.2s;
+}
+.chip:hover { border-color: var(--accent); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color:#000; }
+
+/* ═══════════ FOOTER ═══════════ */
+footer { background: var(--panel); border-top: 2px solid var(--accent); padding: 3.5rem 0 1.5rem; margin-top: 3rem; }
+.fg { display:grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 2rem; }
+.fg h4 { font-family:'Archivo Black',sans-serif; font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color: var(--accent); margin:0 0 1rem; }
+.fg ul { list-style:none; padding:0; margin:0; display:grid; gap:.55rem; }
+.fg a { color: var(--ink-mute); text-decoration:none; font-size:.86rem; }
+.fg a:hover { color: var(--accent); }
+.flogo { font-family:'Archivo Black',sans-serif; font-size:1.3rem; text-transform:uppercase; margin-bottom:.8rem; }
+.flogo span { color: var(--accent); }
+.wa { color: var(--accent) !important; font-weight: 800 !important; }
+.fb { margin-top: 2.5rem; padding-top: 1.2rem; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-size:.76rem; color: var(--ink-mute); }
+
+/* ═══════════ TABS ═══════════ */
+.tabs {
+  position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); z-index: 998;
+  display:flex; gap:2px; padding:2px; background:#000; border: 2px solid var(--accent);
+}
+.tabs button {
+  padding:.6rem 1.3rem; border:0; background:transparent; color: var(--ink-mute);
+  font-family:inherit; font-size:.7rem; font-weight:800; letter-spacing:.14em;
+  text-transform:uppercase; cursor:pointer; transition:.2s;
+}
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-pressed="true"] { background: var(--accent); color:#000; }
+
+.page { display:none; }
+.page.on { display:block; }
+
+@media (max-width: 1050px) {
+  .hero__in, .pdp, .editorial { grid-template-columns: 1fr; }
+  .hero__r { min-height: 400px; }
+  .grid { grid-template-columns: repeat(2,1fr); }
+  .cats { grid-template-columns: 1fr 1fr; }
+  .cat:first-child { grid-row: auto; }
+  .ugc-row { grid-template-columns: repeat(3,1fr); }
+  .strip { grid-template-columns: repeat(2,1fr); }
+  .fg { grid-template-columns: repeat(2,1fr); }
+  .mnav, .hd__r span { display:none; }
+  .pdp__gal { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 620px) {
+  .grid, .cats, .ugc-row { grid-template-columns: repeat(2,1fr); }
+  .vs__row { grid-template-columns: 1.2fr .8fr .8fr; }
+  .vs__row > div { padding: .7rem; font-size: .78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="pbar">
+  <span class="pbar__l">Paleta</span>
+  <div class="sw-row">
+    <button class="sw sw-oro"   data-p="oro"   aria-pressed="true"  aria-label="Paleta Oro Real"></button>
+    <button class="sw sw-onix"  data-p="onix"  aria-pressed="false" aria-label="Paleta Ónix y Champagne"></button>
+    <button class="sw sw-cacao" data-p="cacao" aria-pressed="false" aria-label="Paleta Cacao y Oro Rosa"></button>
+  </div>
+  <span class="pname" id="pname">Oro Real</span>
+</div>
+
+<div class="ticker">
+  <div class="ticker__track">
+    <span>Envío gratis desde $600</span><span>Entrega 2–4 días</span><span>12 meses sin intereses</span><span>+10,000 clientes</span>
+    <span>Envío gratis desde $600</span><span>Entrega 2–4 días</span><span>12 meses sin intereses</span><span>+10,000 clientes</span>
+  </div>
+</div>
+
+<header class="wrap hd">
+  <div class="logo">Rey<span>Joyero</span></div>
+  <nav class="mnav">
+    <a href="#">Oro 18k</a><a href="#">Plata</a><a href="#">Paquetes</a><a href="#">Personalizados</a><a href="#">Relojes</a><a href="#">Más vendidos</a>
+  </nav>
+  <div class="hd__r"><span>Buscar</span><span>Cuenta</span><button class="bag">Bolsa · 0</button></div>
+</header>
+
+<!-- ════════════════════ HOME ════════════════════ -->
+<main class="page on" id="p-home">
+  <div class="hero">
+    <div class="wrap hero__in">
+      <div class="hero__l">
+        <span class="kicker">Oro laminado · Baño 18k · Envíos a todo México</span>
+        <h1>Calibre<span class="out">18 quilates</span></h1>
+        <p class="hero__sub">Cadenas, pulsos y dijes con baño de oro real sobre acero inoxidable. Ni se destiñen ni te manchan la piel.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#">Ver catálogo</a>
+          <a class="btn btn--o" href="#">Paquetes desde $899</a>
+        </div>
+      </div>
+      <div class="hero__r">
+        <img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/A_realistic_male_model_wearing_the_existing_gold_C-1772147016700.png?width=900" alt="Modelo con cadena de oro laminado">
+        <div class="hero__stat">
+          <div><b>+10K</b><small>Clientes</small></div>
+          <div><b>4.8★</b><small>Calificación</small></div>
+          <div><b>30d</b><small>Garantía</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap"><div class="strip">
+    <div><b>Envío gratis</b><small>Desde $600 en todo México</small></div>
+    <div><b>2–4 días</b><small>Con número de rastreo</small></div>
+    <div><b>12 MSI</b><small>Con Mercado Pago</small></div>
+    <div><b>30 días</b><small>Devolución garantizada</small></div>
+  </div></div>
+
+  <section class="wrap">
+    <div class="sh"><div><span class="kicker">Top ventas</span><h2>Los que más salen</h2></div><a href="#">Ver todo →</a></div>
+    <div class="grid">
+      <a class="card" href="#"><div class="card__m"><span class="tag">−13%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=600" alt="Cadena Cartier"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Cartier</div><div class="card__p"><b>$699</b><s>$800</s></div><div class="card__r">★★★★★ <span>(25)</span></div></div></a>
+      <a class="card" href="#"><div class="card__m"><span class="tag">−33%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/C9756FBF-C5F1-4096-B9B8-96906DFC6FCD.jpg?width=600" alt="Cadena Barbada"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Barbada</div><div class="card__p"><b>$599</b><s>$900</s></div><div class="card__r">★★★★★ <span>(41)</span></div></div></a>
+      <a class="card" href="#"><div class="card__m"><span class="tag tag--new">Nuevo</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/4ADF0103-4481-4130-A73F-B8E299BCA229.jpg?width=600" alt="Cadena Tejido Bizantino"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Tejido Bizantino</div><div class="card__p"><b>$899</b></div><div class="card__r">★★★★★ <span>(18)</span></div></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/EC6FA291-3B37-45DA-81EA-D596D4E9AF14.jpg?width=600" alt="Cadena Mónaco Chain"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Mónaco Chain</div><div class="card__p"><b>$1,800</b></div><div class="card__r">★★★★☆ <span>(12)</span></div></div></a>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sh"><div><span class="kicker">Explora</span><h2>Nuestras colecciones</h2></div><a href="#">Ver todo</a></div>
+    <div class="tabnav"><button data-tab="tb-cad" aria-pressed="true">Cadenas</button><button data-tab="tb-paq" aria-pressed="false">Paquetes</button><button data-tab="tb-pul" aria-pressed="false">Pulsos</button></div><div class="tabpane on" id="tb-cad"><div class="grid"><a class="card" href="#"><div class="card__m"><span class="tag">-13%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=600" alt="Cadena Cartier"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Cartier</div><div class="card__p"><b>$699</b><s>$800</s></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(25)</span></div></div></a><a class="card" href="#"><div class="card__m"><span class="tag">-33%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/C9756FBF-C5F1-4096-B9B8-96906DFC6FCD.jpg?width=600" alt="Cadena Barbada"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Barbada</div><div class="card__p"><b>$599</b><s>$900</s></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(41)</span></div></div></a><a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/5F55815F-888E-435C-B5A0-6160C0C5223F.jpg?width=600" alt="Cadena Torzal Delgada"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Torzal Delgada</div><div class="card__p"><b>$599</b></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(33)</span></div></div></a><a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/4ADF0103-4481-4130-A73F-B8E299BCA229.jpg?width=600" alt="Cadena Tejido Bizantino"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Tejido Bizantino</div><div class="card__p"><b>$899</b></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(18)</span></div></div></a></div></div><div class="tabpane" id="tb-paq"><div class="grid"><a class="card" href="#"><div class="card__m"><span class="tag">-10%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/el-rey-joyero-cadena-pulsera-oro.jpg?width=600" alt="Paquete Cartier Pulso y Cadena"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Paquete Cartier Pulso y Cadena</div><div class="card__p"><b>$899</b><s>$1,000</s></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(14)</span></div></div></a><a class="card" href="#"><div class="card__m"><span class="tag">-25%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/Gemini_Generated_Image_95jkl395jkl395jk.jpg?width=600" alt="Paquete Barbado Cadena y Pulso"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Paquete Barbado Cadena y Pulso</div><div class="card__p"><b>$899</b><s>$1,200</s></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(9)</span></div></div></a><a class="card" href="#"><div class="card__m"><span class="tag">-13%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/el-rey-joyero-cadena-pulsera-figaro-oro.jpg?width=600" alt="Paquete Figaro Premium"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Paquete Figaro Premium</div><div class="card__p"><b>$1,299</b><s>$1,500</s></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(7)</span></div></div></a><a class="card" href="#"><div class="card__m"><span class="tag">-10%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/el-rey-joyero-set-cadena-pulsera-cubana-oro.jpg?width=600" alt="Paquete Monaco Cubano"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Paquete Monaco Cubano</div><div class="card__p"><b>$1,799</b><s>$2,000</s></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(5)</span></div></div></a></div></div><div class="tabpane" id="tb-pul"><div class="grid"><a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/Gemini_Generated_Image_gkvle1gkvle1gkvl_2b19dfda-9450-4fac-bbfe-1f5bc344ad6d.png?width=600" alt="Pulso Cartier"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Pulso Cartier</div><div class="card__p"><b>$499</b></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(21)</span></div></div></a><a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/0C90ABEB-BB23-4169-ABB2-0C0F66910E2D.jpg?width=600" alt="Pulso Barbado"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Pulso Barbado</div><div class="card__p"><b>$499</b></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(17)</span></div></div></a><a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/2A60B915-85B0-41DC-9BA4-FA65CEDED2AF.jpg?width=600" alt="Pulso Torzal"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Pulso Torzal</div><div class="card__p"><b>$549</b></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(12)</span></div></div></a><a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/54E172A7-AA21-45D8-9740-12538D536493.jpg?width=600" alt="Pulso Cubano Premium"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Pulso Cubano Premium</div><div class="card__p"><b>$699</b></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(8)</span></div></div></a></div></div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="sh"><div><span class="kicker">Categorías</span><h2>Elige tu estilo</h2></div></div>
+    <div class="cats">
+      <a class="cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/653F6B2A-4C09-4A19-8130-3BC27DD405F9.webp?width=800" alt="Cadenas"><div class="cat__t"><span>30 piezas</span><h3>Cadenas</h3></div></a>
+      <a class="cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/Gemini_Generated_Image_gkvle1gkvle1gkvl_2b19dfda-9450-4fac-bbfe-1f5bc344ad6d.png?width=600" alt="Pulsos"><div class="cat__t"><span>32 piezas</span><h3>Pulsos</h3></div></a>
+      <a class="cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/58685E19-58E4-4564-9C77-A98BE4E04E7A.jpg?width=600" alt="Dijes"><div class="cat__t"><span>15 piezas</span><h3>Dijes</h3></div></a>
+      <a class="cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/AD998A0C-3B6D-4622-9F5C-CF610F804339.jpg?width=600" alt="Paquetes"><div class="cat__t"><span>10 paquetes</span><h3>Paquetes</h3></div></a>
+      <a class="cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/Professional_commercial_jewelry_product_photograph-1772212821976.png?width=600" alt="Plata"><div class="cat__t"><span>7 piezas</span><h3>Plata</h3></div></a>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sh"><div><span class="kicker">Sin filtros</span><h2>Así se ve puesto</h2></div><a href="#">Ver más →</a></div>
+    <div class="ugc-row">
+      <div class="ugc"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/023512F9-B06F-4F79-AE9E-C3F5ABE1E782.jpg?width=400" alt="Cliente 1"><div class="ugc__ov"><i>▶</i></div><span class="ugc__u">@carlos_mx</span></div>
+      <div class="ugc"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/0C90ABEB-BB23-4169-ABB2-0C0F66910E2D.jpg?width=400" alt="Cliente 2"><div class="ugc__ov"><i>▶</i></div><span class="ugc__u">@luis.gdl</span></div>
+      <div class="ugc"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/2A60B915-85B0-41DC-9BA4-FA65CEDED2AF.jpg?width=400" alt="Cliente 3"><div class="ugc__ov"><i>▶</i></div><span class="ugc__u">@el_toro99</span></div>
+      <div class="ugc"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/54E172A7-AA21-45D8-9740-12538D536493.jpg?width=400" alt="Cliente 4"><div class="ugc__ov"><i>▶</i></div><span class="ugc__u">@memo_rdz</span></div>
+      <div class="ugc"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/6B2B69FE-BBD2-4E0F-B964-C7F70CD71CEB.jpg?width=400" alt="Cliente 5"><div class="ugc__ov"><i>▶</i></div><span class="ugc__u">@jr_monterrey</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="sh"><div><span class="kicker">Compara</span><h2>Por qué el nuestro dura</h2></div></div>
+    <div class="vs">
+      <div class="vs__row vs__head"><div>Característica</div><div>Rey Joyero</div><div>Bisutería común</div></div>
+      <div class="vs__row"><div>Baño de oro</div><div class="yes">18 quilates</div><div class="no">10k o "tono oro"</div></div>
+      <div class="vs__row"><div>Metal base</div><div class="yes">Acero inoxidable</div><div class="no">Cobre o aleación</div></div>
+      <div class="vs__row"><div>Mancha la piel</div><div class="yes">No</div><div class="no">Sí, marca verde</div></div>
+      <div class="vs__row"><div>Broche</div><div class="yes">Mosquetón reforzado</div><div class="no">Broche simple</div></div>
+      <div class="vs__row"><div>Garantía</div><div class="yes">30 días</div><div class="no">Sin garantía</div></div>
+      <div class="vs__row"><div>Estuche</div><div class="yes">Incluido</div><div class="no">Bolsa de plástico</div></div>
+    </div>
+  </section>
+</main>
+
+<!-- ════════════════════ PRODUCTO ════════════════════ -->
+<main class="page" id="p-prod">
+  <div class="wrap" style="padding-top:2.5rem">
+    <div class="pdp">
+      <div class="pdp__gal">
+        <div class="pdp__hero"><img id="pm" src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=900" alt="Cadena Cartier oro laminado 18k"></div>
+        <div class="pdp__strip">
+          <img class="on" src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=240" data-f="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=900" alt="Vista 1">
+          <img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/023512F9-B06F-4F79-AE9E-C3F5ABE1E782.jpg?width=240" data-f="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/023512F9-B06F-4F79-AE9E-C3F5ABE1E782.jpg?width=900" alt="Vista 2">
+          <img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/0C90ABEB-BB23-4169-ABB2-0C0F66910E2D.jpg?width=240" data-f="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/0C90ABEB-BB23-4169-ABB2-0C0F66910E2D.jpg?width=900" alt="Vista 3">
+          <img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/A_realistic_male_model_wearing_the_existing_gold_C-1772147016700.png?width=240" data-f="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/A_realistic_male_model_wearing_the_existing_gold_C-1772147016700.png?width=900" alt="Vista 4">
+        </div>
+      </div>
+      <div class="pdp__info">
+        <span class="kicker">Oro laminado · Baño 18k</span>
+        <h1>Cadena Cartier</h1>
+        <div class="rate">★★★★★ <span>25 reseñas verificadas</span></div>
+        <div class="price"><b>$699</b><s>$800</s><em>Ahorras $101</em></div>
+
+        <div class="ol">Tamaño</div>
+        <div class="opts">
+          <button class="opt" aria-pressed="true">50 cm</button>
+          <button class="opt" aria-pressed="false">60 cm</button>
+          <button class="opt" aria-pressed="false">70 cm</button>
+        </div>
+
+        <div class="buy">
+          <button class="btn btn--w">Agregar a la bolsa · $699</button>
+          <button class="btn btn--o btn--w">Comprar ahora</button>
+        </div>
+
+        <div class="msi"><span style="font-size:1.3rem">💳</span><span>Hasta <b>12 meses sin intereses</b> con Mercado Pago. También sin tarjeta de crédito.</span></div>
+
+        <div class="tgrid">
+          <div><b>Envío gratis</b>Entrega en 2–4 días</div>
+          <div><b>30 días</b>Devolución sin preguntas</div>
+          <div><b>Hipoalergénico</b>No mancha la piel</div>
+          <div><b>Estuche</b>Incluido de regalo</div>
+        </div>
+
+        <div style="margin-top:1.8rem">
+          <details class="ac" open><summary>Descripción</summary><p>Cadena tejido cartier con baño de oro de 18 quilates sobre base de acero inoxidable. Eslabones planos de 7 mm con broche de mosquetón reforzado. Conserva el brillo con el uso diario.</p></details>
+          <details class="ac"><summary>Material y medidas</summary><p>Baño de oro 18k · Base de acero inoxidable · Ancho 7 mm · Largos: 50, 60 y 70 cm · Broche de mosquetón.</p></details>
+          <details class="ac"><summary>Cuidados</summary><p>Evita perfumes, cloro y productos de limpieza. Retírala antes de bañarte. Limpia con paño seco. Guárdala en su estuche.</p></details>
+          <details class="ac"><summary>Envíos y devoluciones</summary><p>Envío gratis desde $600. Entrega de 2 a 4 días hábiles en todo México con rastreo. Devolución dentro de 30 días.</p></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="sh"><div><span class="kicker">Completa el look</span><h2>Va bien con</h2></div></div>
+    <div class="grid">
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/49BC6636-08E6-4B47-B795-C9739FA7F875.jpg?width=600" alt="Dije Cruz Corona"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Dije Cruz Corona</div><div class="card__p"><b>$699</b></div></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/58685E19-58E4-4564-9C77-A98BE4E04E7A.jpg?width=600" alt="Dije San Judas"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Dije San Judas Adiamantado</div><div class="card__p"><b>$699</b></div></div></a>
+      <a class="card" href="#"><div class="card__m"><span class="tag">−10%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/el-rey-joyero-cadena-pulsera-oro.jpg?width=600" alt="Paquete Cartier"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Paquete Cartier Pulso y Cadena</div><div class="card__p"><b>$899</b><s>$1,000</s></div></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/261279D6-0007-44A8-A18D-AA5F5CB3B5DA.jpg?width=600" alt="Dije Baraja Rey"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Dije Baraja Rey</div><div class="card__p"><b>$799</b></div></div></a>
+    </div>
+  </section>
+</main>
+
+<!-- ════════════════════ COLECCIÓN ════════════════════ -->
+<main class="page" id="p-coll">
+  <div class="wrap ch">
+    <span class="kicker">30 piezas · Oro laminado 18k</span>
+    <h1>Cadenas</h1>
+    <p>Tejidos clásicos en baño de oro 18k sobre acero inoxidable. Todas incluyen estuche y garantía de 30 días.</p>
+  </div>
+  <div class="wrap fbar">
+    <div class="chips">
+      <button class="chip" aria-pressed="true">Todas</button>
+      <button class="chip" aria-pressed="false">Delgadas</button>
+      <button class="chip" aria-pressed="false">Gruesas</button>
+      <button class="chip" aria-pressed="false">En oferta</button>
+      <button class="chip" aria-pressed="false">Menos de $800</button>
+    </div>
+    <div class="chips"><button class="chip">Más vendidas ▾</button></div>
+  </div>
+  <section class="wrap" style="padding-top:1.6rem">
+    <div class="grid">
+      <a class="card" href="#"><div class="card__m"><span class="tag">−13%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=600" alt="Cadena Cartier"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Cartier</div><div class="card__p"><b>$699</b><s>$800</s></div><div class="card__r">★★★★★ <span>(25)</span></div></div></a>
+      <a class="card" href="#"><div class="card__m"><span class="tag">−33%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/C9756FBF-C5F1-4096-B9B8-96906DFC6FCD.jpg?width=600" alt="Cadena Barbada"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Barbada</div><div class="card__p"><b>$599</b><s>$900</s></div><div class="card__r">★★★★★ <span>(41)</span></div></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/5F55815F-888E-435C-B5A0-6160C0C5223F.jpg?width=600" alt="Cadena Torzal Delgada"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Torzal Delgada</div><div class="card__p"><b>$599</b></div><div class="card__r">★★★★★ <span>(33)</span></div></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/45D11F02-8D16-40E0-BACA-D80A3013F527.jpg?width=600" alt="Cadena Torzal Gruesa"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Torzal Gruesa</div><div class="card__p"><b>$750</b></div><div class="card__r">★★★★☆ <span>(15)</span></div></div></a>
+      <a class="card" href="#"><div class="card__m"><span class="tag tag--new">Nuevo</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/4ADF0103-4481-4130-A73F-B8E299BCA229.jpg?width=600" alt="Cadena Tejido Bizantino"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Tejido Bizantino</div><div class="card__p"><b>$899</b></div><div class="card__r">★★★★★ <span>(18)</span></div></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/406321CD-4697-4E03-BD94-BE7C043B075C.jpg?width=600" alt="Cadena Mónaco Cubana"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Mónaco Cubana</div><div class="card__p"><b>$1,200</b></div><div class="card__r">★★★★★ <span>(9)</span></div></div></a>
+      <a class="card" href="#"><div class="card__m"><span class="tag">−20%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/3F5D5C6D-4557-4766-8427-CFD34D2E7B36.jpg?width=600" alt="Cadena Mónaco Delgada"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Mónaco Delgada</div><div class="card__p"><b>$799</b><s>$1,000</s></div><div class="card__r">★★★★☆ <span>(11)</span></div></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/EC6FA291-3B37-45DA-81EA-D596D4E9AF14.jpg?width=600" alt="Cadena Mónaco Chain"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Mónaco Chain</div><div class="card__p"><b>$1,800</b></div><div class="card__r">★★★★★ <span>(12)</span></div></div></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fg">
+    <div>
+      <div class="flogo">Rey<span>Joyero</span></div>
+      <p style="color:var(--ink-mute);font-size:.86rem;max-width:34ch">Joyería en oro laminado 18k para hombre. Enviamos a todo México.</p>
+    </div>
+    <div><h4>Tienda</h4><ul>
+      <li><a href="#">Cadenas</a></li><li><a href="#">Pulsos</a></li><li><a href="#">Dijes</a></li>
+      <li><a href="#">Cadenas Gruesas</a></li><li><a href="#">Van Cleef</a></li><li><a href="#">Paquetes</a></li>
+      <li><a href="#">Plata</a></li><li><a href="#">Personalizados</a></li><li><a href="#">Relojes</a></li><li><a href="#">Más vendidos</a></li>
+    </ul></div>
+    <div><h4>Información</h4><ul>
+      <li><a href="#">Nosotros</a></li>
+      <li><a href="#">Contáctanos</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Politicas de envio</a></li>
+      <li><a href="#">Politicas de reembolso</a></li>
+      <li><a href="#">Politicas de privacidad</a></li>
+      <li><a href="#">Términos de servicio</a></li>
+    </ul></div>
+    <div><h4>Contacto</h4><ul>
+      <li><a class="wa" href="#">WhatsApp 33 1151 2137</a></li>
+      <li><a href="#">Instagram @elreyjoyero</a></li>
+      <li><a href="#">TikTok @elreyjoyero</a></li>
+      <li><a href="#">Facebook @elreyjoyero</a></li>
+    </ul></div>
+  </div>
+  <div class="wrap fb"><span>© 2026 El Rey Joyero</span><span>Politicas de privacidad · Términos de servicio · Politicas de envio · Politicas de reembolso</span></div>
+</footer>
+
+<div class="tabs">
+  <button data-page="p-home" aria-pressed="true">Home</button>
+  <button data-page="p-prod" aria-pressed="false">Producto</button>
+  <button data-page="p-coll" aria-pressed="false">Colección</button>
+</div>
+
+<script>
+const NOMBRES = { oro:'Oro Real', onix:'Ónix & Champagne', cacao:'Cacao & Oro Rosa' };
+document.querySelectorAll('.sw').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.sw').forEach(x => x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    document.documentElement.setAttribute('data-palette', b.dataset.p);
+    document.getElementById('pname').textContent = NOMBRES[b.dataset.p];
+  });
+});
+document.querySelectorAll('.tabs button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+    document.getElementById(b.dataset.page).classList.add('on');
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+});
+function grupo(sel) {
+  document.querySelectorAll(sel).forEach(b => {
+    b.addEventListener('click', () => {
+      b.parentElement.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed','false'));
+      b.setAttribute('aria-pressed','true');
+    });
+  });
+}
+grupo('.opt'); grupo('.chip');
+
+document.querySelectorAll('.tabnav button').forEach(function(b) {
+  b.addEventListener('click', function() {
+    b.parentElement.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+    b.setAttribute('aria-pressed','true');
+    document.querySelectorAll('.tabpane').forEach(function(p){ p.classList.remove('on'); });
+    document.getElementById(b.dataset.tab).classList.add('on');
+  });
+});
+
+document.querySelectorAll('.pdp__strip img').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.pdp__strip img').forEach(x => x.classList.remove('on'));
+    t.classList.add('on');
+    document.getElementById('pm').src = t.dataset.f;
+  });
+});
+document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+document.querySelectorAll('.qadd').forEach(b => b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); }));
+</script>
