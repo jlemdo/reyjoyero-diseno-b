@@ -335,26 +335,105 @@ footer { background: var(--panel); border-top: 2px solid var(--accent); padding:
 .page { display:none; }
 .page.on { display:block; }
 
-@media (max-width: 1050px) {
-  .hero__in, .pdp, .editorial { grid-template-columns: 1fr; }
-  .hero__r { min-height: 400px; }
-  .grid { grid-template-columns: repeat(2,1fr); }
-  .cats { grid-template-columns: 1fr 1fr; }
+
+/* ═══════════ RESPONSIVE ═══════════ */
+
+/* Laptop chico */
+@media (max-width: 1200px) {
+  .grid { grid-template-columns: repeat(3,1fr); }
+  .ugc-row { grid-template-columns: repeat(4,1fr); }
+  .mnav { gap: 1rem; font-size: .72rem; }
+  .cats { grid-template-columns: repeat(2,1fr); }
   .cat:first-child { grid-row: auto; }
-  .ugc-row { grid-template-columns: repeat(3,1fr); }
-  .strip { grid-template-columns: repeat(2,1fr); }
-  .fg { grid-template-columns: repeat(2,1fr); }
-  .mnav, .hd__r span { display:none; }
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+  .hero__in { grid-template-columns: 1fr; min-height: auto; }
+  .hero__l { padding: 3rem 0; order: 2; }
+  .hero__r { min-height: 380px; order: 1; }
+  .pdp { grid-template-columns: 1fr; }
   .pdp__gal { border-right: 0; border-bottom: 1px solid var(--line); }
+  .strip { grid-template-columns: repeat(2,1fr); }
+  .strip div:nth-child(2) { border-right: 0; }
+  .fg { grid-template-columns: repeat(2,1fr); }
+  .mnav { display: none; }
+  .hd__r span { display: none; }
+  section { padding: 3.5rem 0; }
 }
+
+/* Tablet vertical / movil grande */
+@media (max-width: 820px) {
+  .grid { grid-template-columns: repeat(2,1fr); }
+  .ugc-row { grid-template-columns: repeat(3,1fr); }
+  .ticker { font-size: .64rem; }
+  .price b { font-size: 2rem; }
+  .tabnav button { min-width: 100px; font-size: .74rem; padding: .8rem .5rem; }
+}
+
+/* Movil */
 @media (max-width: 620px) {
-  .grid, .cats, .ugc-row { grid-template-columns: repeat(2,1fr); }
-  .vs__row { grid-template-columns: 1.2fr .8fr .8fr; }
-  .vs__row > div { padding: .7rem; font-size: .78rem; }
+  .wrap { width: 94vw; }
+  .pbar { gap: .7rem; padding: .45rem .5rem; }
+  .pname { min-width: 0; font-size: .56rem; }
+  .sw { width: 26px; height: 26px; }
+  .ticker { margin-top: 42px; }
+  .cats { grid-template-columns: 1fr; }
+  .cat { min-height: 240px; }
+  .ugc-row { grid-template-columns: repeat(2,1fr); }
+  .vs__row { grid-template-columns: 1.1fr .9fr .9fr; }
+  .vs__row > div { padding: .65rem .5rem; font-size: .74rem; }
+  .vs__head > div { font-size: .66rem; }
+  .fg { grid-template-columns: 1fr; gap: 1.8rem; }
+  .fb { flex-direction: column; gap: .5rem; }
+  .pdp__info { padding: 1.5rem; }
+  .tgrid { grid-template-columns: 1fr; }
+  .hero__cta { width: 100%; }
+  .hero__cta .btn { flex: 1; justify-content: center; }
+  .hero__stat { padding: .8rem 1rem; gap: 1.2rem; }
+  .hero__stat b { font-size: 1.2rem; }
+  .sh { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .sh h2 { font-size: 1.8rem; }
+  section { padding: 2.8rem 0; }
+  .fbar { flex-direction: column; align-items: flex-start; }
+  .tabs button { padding: .55rem .9rem; font-size: .64rem; letter-spacing: .1em; }
 }
+
+/* Movil chico */
+@media (max-width: 400px) {
+  .grid { grid-template-columns: 1fr; }
+  .ugc-row { grid-template-columns: repeat(2,1fr); }
+  .logo { font-size: 1.1rem; }
+  .hero h1 { font-size: 2.5rem; }
+  .hero__stat { position: static; width: 100%; justify-content: space-around; }
+  .tabs { width: 94vw; justify-content: center; }
+  .tabs button { padding: .5rem .6rem; font-size: .58rem; }
+  .vs__row > div { padding: .55rem .4rem; font-size: .68rem; }
+}
+
+
+/* Legibilidad minima en movil: nada de texto bajo 10px */
+@media (max-width: 620px) {
+  .tag, .tag--new { font-size: .68rem; padding: .3rem .55rem; }
+  .pbar__l, .pname { font-size: .66rem; }
+  .tabs button { font-size: .68rem; }
+  .cat__t span { font-size: .68rem; }
+  .hero__stat small { font-size: .66rem; }
+  .strip small { font-size: .8rem; }
+  .card__r { font-size: .74rem; }
+  .kicker { font-size: .70rem; letter-spacing: .2em; }
+  .ticker { font-size: .68rem; }
+}
+@media (max-width: 400px) {
+  .tabs button { font-size: .66rem; padding: .5rem .55rem; }
+  .pbar__l { display: none; }
+  .pname { font-size: .66rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,*::before,*::after { animation: none !important; transition: none !important; }
+  *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
 </style>
 
 <div class="pbar">
