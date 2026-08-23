@@ -1,5 +1,44 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>Rey Joyero — Calibre 18k</title>
 <style>
+
+/* ═══════════ BASE RESPONSIVE (estandares actuales) ═══════════ */
+
+html {
+  -webkit-text-size-adjust: 100%;   /* iOS no infla el texto en landscape */
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+/* Media fluida por defecto: nunca desborda su contenedor */
+img, video, svg, picture, canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Evita que palabras largas rompan el layout en pantallas chicas */
+h1, h2, h3, p, a, li, button, summary { overflow-wrap: break-word; }
+
+/* Areas tactiles: minimo 44x44 CSS px (WCAG 2.2 / HIG de Apple) */
+@media (pointer: coarse) {
+  button, .btn, .opt, .chip, a.card, .ctl__pages button, .ctl__fonts button {
+    min-height: 44px;
+  }
+  .ctl__sw button { min-width: 44px; min-height: 44px; }
+}
+
+/* Hover solo donde existe puntero fino: en tactil no se queda pegado */
+@media (hover: none) {
+  .card__add, .qadd { transform: none; position: static; width: 100%; }
+  .card:hover .card__media img,
+  .card:hover .card__m img,
+  .cat:hover img,
+  .ugc:hover img { transform: none; }
+}
+
 /* ═══════════════════════════════════════════════════════════════
    EL REY JOYERO · DISEÑO B — URBANO MODERNO
    3 paletas intercambiables · Denso, modular, alto contraste
@@ -93,7 +132,7 @@ h1,h2,h3,.display {
 
 /* ═══════════ TICKER ═══════════ */
 .ticker {
-  margin-top: 56px; background: var(--accent); color: #000;
+  background: var(--accent); color: #000;
   overflow: hidden; white-space: nowrap; padding: .5rem 0;
   font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
 }
@@ -117,7 +156,7 @@ h1,h2,h3,.display {
 
 /* ═══════════ HERO ═══════════ */
 .hero { position: relative; padding: 0; border-bottom: 1px solid var(--line); }
-.hero__in { display: grid; grid-template-columns: 1fr 1fr; min-height: 78vh; }
+.hero__in { display: grid; grid-template-columns: 1fr 1fr; min-height: 78svh; }
 .hero__l { padding: 4rem 0 4rem; display: flex; flex-direction: column; justify-content: center; }
 .hero h1 { font-size: clamp(3rem, 8vw, 7.2rem); }
 .hero h1 .out {
@@ -149,20 +188,28 @@ h1,h2,h3,.display {
 .btn--w { width: 100%; }
 
 /* ═══════════ MARQUEE DE CONFIANZA ═══════════ */
-.strip { display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 1px solid var(--line); }
+.strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 45%), 1fr));
+  border-bottom: 1px solid var(--line);
+}
 .strip div { padding: 1.5rem 1.2rem; border-right: 1px solid var(--line); }
 .strip div:last-child { border-right: 0; }
 .strip b { display:block; font-family:var(--font-display); font-size:.9rem; text-transform: uppercase; margin-bottom:.2rem; }
 .strip small { color: var(--ink-mute); font-size: .78rem; }
 
 /* ═══════════ SECCIONES ═══════════ */
-section { padding: 4.5rem 0; }
+section { padding: clamp(2.4rem, 6vw, 4.5rem) 0; }
 .sh { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 2.2rem; flex-wrap: wrap; }
 .sh h2 { font-size: clamp(1.9rem,4vw,3rem); }
 .sh a { color: var(--accent); text-decoration: none; font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
 
 /* ═══════════ PRODUCTOS ═══════════ */
-.grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 1px; background: var(--line); border: 1px solid var(--line);
+}
 .card { background: var(--ground); text-decoration: none; color: inherit; display: block; position: relative; transition: background .25s; }
 .card:hover { background: var(--panel); }
 .card__m { position: relative; overflow: hidden; aspect-ratio: 1; background: var(--panel-2); }
@@ -214,7 +261,11 @@ section { padding: 4.5rem 0; }
 .cat__t span { font-size: .62rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
 
 /* ═══════════ UGC ═══════════ */
-.ugc-row { display: grid; grid-template-columns: repeat(5,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.ugc-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 45%), 1fr));
+  gap: 1px; background: var(--line); border: 1px solid var(--line);
+}
 .ugc { position: relative; aspect-ratio: 9/16; overflow: hidden; background: var(--panel-2); cursor: pointer; }
 .ugc img { width:100%; height:100%; object-fit: cover; transition: transform .5s; }
 .ugc:hover img { transform: scale(1.05); }
@@ -227,7 +278,11 @@ section { padding: 4.5rem 0; }
 .ugc__u { position: absolute; left:.6rem; bottom:.6rem; z-index:2; color:#fff; font-size:.66rem; font-weight:700; }
 
 /* ═══════════ COMPARATIVA ═══════════ */
-.vs { background: var(--panel); border: 1px solid var(--line); }
+.vs {
+  background: var(--panel); border: 1px solid var(--line);
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.vs__row { min-width: 420px; }
 .vs__row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; border-bottom: 1px solid var(--line); }
 .vs__row:last-child { border-bottom: 0; }
 .vs__row > div { padding: 1rem 1.2rem; font-size: .88rem; border-right: 1px solid var(--line); }
@@ -294,7 +349,11 @@ details.ac p { color: var(--ink-mute); margin:0; padding-bottom: 1rem; font-size
 
 /* ═══════════ FOOTER ═══════════ */
 footer { background: var(--panel); border-top: 2px solid var(--accent); padding: 3.5rem 0 1.5rem; margin-top: 3rem; }
-.fg { display:grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 2rem; }
+.fg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: clamp(1.5rem, 3vw, 2rem);
+}
 .fg h4 { font-family:var(--font-display); font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color: var(--accent); margin:0 0 1rem; }
 .fg ul { list-style:none; padding:0; margin:0; display:grid; gap:.55rem; }
 .fg a { color: var(--ink-mute); text-decoration:none; font-size:.86rem; }
@@ -347,7 +406,6 @@ footer { background: var(--panel); border-top: 2px solid var(--accent); padding:
 /* Movil */
 @media (max-width: 620px) {
   .wrap { width: 94vw; }
-  .ticker { margin-top: 42px; }
   .cats { grid-template-columns: 1fr; }
   .cat { min-height: 240px; }
   .ugc-row { grid-template-columns: repeat(2,1fr); }
@@ -390,6 +448,19 @@ footer { background: var(--panel); border-top: 2px solid var(--accent); padding:
   .ticker { font-size: .68rem; }
 }
 @media (max-width: 400px) {
+}
+
+
+/* Enlaces de lista: area tactil comoda en movil (WCAG 2.2 target size) */
+@media (pointer: coarse) {
+  .foot-grid ul a, .fg ul a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding-block: .15rem;
+  }
+  .foot-grid ul, .fg ul { gap: .1rem; }
+  .nav a, .mnav a { padding-block: .5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -464,6 +535,220 @@ footer { background: var(--panel); border-top: 2px solid var(--accent); padding:
   .ctl__pages button { flex: 1; padding: .5rem .3rem; font-size: .66rem; }
 }
 
+
+:root { --drawer-bg: #121212; --tabbar-bg: rgba(10,10,10,.97); }
+
+/* ═══════════════════════════════════════════════════════════
+   NAVEGACIÓN MÓVIL
+   Hamburguesa + drawer lateral + barra inferior (thumb zone)
+   ═══════════════════════════════════════════════════════════ */
+
+/* --- Botón hamburguesa --- */
+.burger {
+  display: none;
+  width: 48px; height: 48px;
+  align-items: center; justify-content: center;
+  background: none; border: 0; cursor: pointer;
+  color: var(--ink); padding: 0;
+}
+.burger span {
+  display: block; width: 22px; height: 2px;
+  background: currentColor; position: relative;
+  transition: background .2s;
+}
+.burger span::before,
+.burger span::after {
+  content: ''; position: absolute; left: 0;
+  width: 22px; height: 2px; background: currentColor;
+  transition: transform .28s ease, top .28s ease;
+}
+.burger span::before { top: -7px; }
+.burger span::after  { top: 7px; }
+.burger[aria-expanded="true"] span { background: transparent; }
+.burger[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+.burger[aria-expanded="true"] span::after  { top: 0; transform: rotate(-45deg); }
+.burger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* --- Fondo oscuro --- */
+.scrim {
+  position: fixed; inset: 0; z-index: 1100;
+  background: rgba(0,0,0,.6);
+  opacity: 0; visibility: hidden;
+  transition: opacity .3s ease, visibility .3s ease;
+  backdrop-filter: blur(2px);
+}
+.scrim.open { opacity: 1; visibility: visible; }
+
+/* --- Drawer lateral --- */
+.drawer {
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: 1200;
+  width: min(88vw, 400px);
+  background: var(--drawer-bg);
+  transform: translateX(-100%);
+  transition: transform .32s cubic-bezier(.32,.72,0,1);
+  display: flex; flex-direction: column;
+  overscroll-behavior: contain;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 4px 0 32px rgba(0,0,0,.5);
+}
+.drawer.open { transform: translateX(0); }
+
+.drawer__top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--line-soft, rgba(255,255,255,.1));
+  flex-shrink: 0;
+}
+.drawer__close {
+  width: 44px; height: 44px; background: none; border: 0;
+  color: var(--ink); font-size: 1.6rem; cursor: pointer; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.drawer__close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.drawer__body { flex: 1; overflow-y: auto; padding: .5rem 0 1.5rem; }
+
+.drawer__link {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 54px;
+  padding: .85rem 1.25rem;
+  color: var(--ink); text-decoration: none;
+  font-size: 1.05rem; font-weight: 500;
+  border-bottom: 1px solid var(--line-soft, rgba(255,255,255,.07));
+}
+.drawer__link:active { background: rgba(255,255,255,.06); }
+.drawer__link span { color: var(--ink-mute); font-size: .85rem; }
+
+.drawer__sub {
+  padding: .5rem 1.25rem .5rem 2rem;
+  display: grid; gap: 2px;
+}
+.drawer__sub a {
+  display: flex; align-items: center; min-height: 46px;
+  color: var(--ink-mute); text-decoration: none; font-size: .95rem;
+}
+.drawer__sub a:active { color: var(--accent); }
+
+.drawer__head {
+  padding: 1.4rem 1.25rem .5rem;
+  font-size: .7rem; font-weight: 700; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--accent);
+}
+.drawer__foot {
+  padding: 1.2rem 1.25rem;
+  border-top: 1px solid var(--line-soft, rgba(255,255,255,.1));
+  display: grid; gap: .6rem; flex-shrink: 0;
+}
+.drawer__wa {
+  display: flex; align-items: center; gap: .6rem; min-height: 48px;
+  color: var(--accent); text-decoration: none; font-weight: 700; font-size: 1rem;
+}
+
+/* --- Barra inferior (thumb zone) --- */
+.tabbar {
+  display: none;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+  background: var(--tabbar-bg);
+  border-top: 1px solid var(--line-soft, rgba(255,255,255,.12));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.tabbar__in { display: grid; grid-template-columns: repeat(4, 1fr); }
+.tabbar a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; min-height: 56px; padding: .4rem .2rem;
+  color: var(--ink-mute); text-decoration: none;
+  font-size: .68rem; font-weight: 600; letter-spacing: .04em;
+}
+.tabbar a svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.tabbar a[aria-current="page"] { color: var(--accent); }
+.tabbar a:active { color: var(--accent); }
+.tabbar__badge {
+  position: absolute; transform: translate(11px, -9px);
+  background: var(--accent); color: #000;
+  font-size: .6rem; font-weight: 800;
+  min-width: 16px; height: 16px; border-radius: 8px;
+  display: grid; place-items: center; padding: 0 3px;
+}
+
+/* --- Activación en móvil/tablet --- */
+@media (max-width: 1000px) {
+  .burger { display: flex; }
+  .tabbar { display: block; }
+  body { padding-bottom: 56px; }   /* espacio para la barra inferior */
+}
+@media (min-width: 1001px) {
+  .drawer, .scrim { display: none; }
+}
+
+/* Bloquea el scroll del fondo con el drawer abierto */
+body.nav-open { overflow: hidden; }
+
+/* ═══════════ LEGIBILIDAD MÓVIL (base 16px, sin auto-zoom en iOS) ═══════════ */
+@media (max-width: 620px) {
+  body { font-size: 16px; line-height: 1.6; }
+  input, select, textarea { font-size: 16px; }   /* evita el zoom automático de iOS */
+
+  .card__name, .card__n { font-size: 1rem; line-height: 1.35; }
+  .card__price b, .card__p b { font-size: 1.15rem; }
+  .card__price s, .card__p s { font-size: .95rem; }
+  .card__stars, .card__r { font-size: .88rem; }
+  .card__badge, .tag { font-size: .78rem; padding: .32rem .6rem; }
+
+  .eyebrow, .kicker { font-size: .78rem; letter-spacing: .18em; }
+  .sec-head p, .hero__lead, .hero__sub { font-size: 1rem; }
+  .trust small, .strip small { font-size: .92rem; }
+  .trust b, .strip b { font-size: .95rem; }
+
+  .drawer__link { font-size: 1.08rem; }
+  .foot-grid a, .fg a { font-size: 1rem; }
+  .foot-grid h4, .fg h4 { font-size: .82rem; }
+
+  details.acc summary, details.ac summary { font-size: .92rem; }
+  details.acc p, details.ac p { font-size: 1rem; line-height: 1.6; }
+
+  .opt { font-size: 1rem; min-height: 48px; padding: .8rem 1.3rem; }
+  .chip { font-size: .88rem; min-height: 44px; }
+  .btn { font-size: .88rem; min-height: 50px; }
+
+  .pdp__trust div, .tgrid div { font-size: .92rem; }
+  .pdp__trust b, .tgrid b { font-size: .92rem; }
+  .msi { font-size: .98rem; }
+  .ugc__user, .ugc__u { font-size: .82rem; }
+  .cat__label span, .cat__t span { font-size: .8rem; }
+  .announce { font-size: .78rem; }
+}
+
+
+/* ═══════════ Safe areas + offset dinámico de la barra ═══════════ */
+.ctl {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+.wrap {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+footer { padding-bottom: max(2rem, env(safe-area-inset-bottom, 0px)); }
+
+/* El contenido arranca bajo la barra fija, cuya altura se mide en JS.
+   Sin esto, la barra tapa el header y la hamburguesa deja de responder. */
+body { padding-top: var(--ctl-h, 56px); }
+.announce, .ticker { margin-top: 0 !important; }
+
+/* El header sticky debe quedar por debajo de la barra de preview */
+.head, .hd { position: relative; z-index: 1; }
+
+
+/* Enlaces "Ver todo" de cabecera de seccion: area tactil completa */
+@media (pointer: coarse) {
+  .sh a, .sec-head a {
+    display: inline-flex; align-items: center;
+    min-height: 44px; padding-block: .3rem;
+  }
+}
+
 </style>
 
 <div class="ctl">
@@ -502,6 +787,7 @@ footer { background: var(--panel); border-top: 2px solid var(--accent); padding:
   <nav class="mnav">
     <a href="#">Oro 18k</a><a href="#">Plata</a><a href="#">Paquetes</a><a href="#">Personalizados</a><a href="#">Relojes</a><a href="#">Más vendidos</a>
   </nav>
+  <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><span></span></button>
   <div class="hd__r"><span>Buscar</span><span>Cuenta</span><button class="bag">Bolsa · 0</button></div>
 </header>
 
@@ -679,6 +965,78 @@ footer { background: var(--panel); border-top: 2px solid var(--accent); padding:
   </section>
 </main>
 
+
+<!-- ══════════ NAVEGACIÓN MÓVIL ══════════ -->
+<div class="scrim" data-scrim hidden></div>
+
+<nav class="drawer" id="drawer" aria-label="Menú principal" aria-hidden="true">
+  <div class="drawer__top">
+    <div class="drawer__brand"><div class="logo" style="font-size:1.1rem">Rey<span>Joyero</span></div></div>
+    <button class="drawer__close" data-close aria-label="Cerrar menú">&times;</button>
+  </div>
+  <div class="drawer__body">
+    <div class="drawer__head">Oro laminado y baño 18k</div>
+    <div class="drawer__sub">
+      <a href="#">Cadenas <span>30</span></a>
+      <a href="#">Pulsos <span>32</span></a>
+      <a href="#">Dijes <span>15</span></a>
+      <a href="#">Cadenas gruesas <span>5</span></a>
+      <a href="#">Van Cleef <span>14</span></a>
+      <a href="#">Paquetes pulso y cadena <span>10</span></a>
+    </div>
+
+    <div class="drawer__head">Plata</div>
+    <div class="drawer__sub">
+      <a href="#">Cadenas de plata <span>7</span></a>
+      <a href="#">Pulsos de plata <span>6</span></a>
+    </div>
+
+    <div class="drawer__head">Paquetes</div>
+    <div class="drawer__sub">
+      <a href="#">Paquetes cadena y dije <span>17</span></a>
+      <a href="#">Kit 3 en 1 <span>7</span></a>
+    </div>
+
+    <a class="drawer__link" href="#">Personalizados</a>
+    <a class="drawer__link" href="#">Relojes</a>
+    <a class="drawer__link" href="#">Más vendidos</a>
+    <a class="drawer__link" href="#">Nosotros</a>
+    <a class="drawer__link" href="#">Contáctanos</a>
+  </div>
+  <div class="drawer__foot">
+    <a class="drawer__wa" href="#">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.3c-.1.1-.2.3 0 .5l.9 1.4c.6.7 1.1 1 1.4 1.1.2.1.4.1.5 0l.7-.8c.2-.2.3-.2.5-.1l2 .9c.2.1.4.2.4.3.1.2.1.6 0 1Z"/></svg>
+      WhatsApp 33 1151 2137
+    </a>
+    <div style="display:flex;gap:1.2rem">
+      <a href="#" style="color:var(--ink-mute);text-decoration:none;font-size:.92rem;min-height:44px;display:flex;align-items:center">Instagram</a>
+      <a href="#" style="color:var(--ink-mute);text-decoration:none;font-size:.92rem;min-height:44px;display:flex;align-items:center">TikTok</a>
+      <a href="#" style="color:var(--ink-mute);text-decoration:none;font-size:.92rem;min-height:44px;display:flex;align-items:center">Facebook</a>
+    </div>
+  </div>
+</nav>
+
+<nav class="tabbar" aria-label="Accesos rápidos">
+  <div class="tabbar__in">
+    <a href="#" aria-current="page">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg>
+      Inicio
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      Buscar
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      Bolsa
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>
+      Cuenta
+    </a>
+  </div>
+</nav>
+
 <footer>
   <div class="wrap fg">
     <div>
@@ -710,6 +1068,73 @@ footer { background: var(--panel); border-top: 2px solid var(--accent); padding:
 </footer>
 
 <script>
+
+// ── Altura real de la barra de control ───────────────
+// La barra envuelve en pantallas chicas y cambia de alto; medimos en vivo
+// para que nunca tape el header ni la hamburguesa.
+(function() {
+  const ctl = document.querySelector('.ctl');
+  if (!ctl) return;
+  const medir = () => {
+    document.documentElement.style.setProperty('--ctl-h', ctl.offsetHeight + 'px');
+  };
+  medir();
+  if (window.ResizeObserver) new ResizeObserver(medir).observe(ctl);
+  window.addEventListener('resize', medir, { passive: true });
+  window.addEventListener('orientationchange', medir);
+})();
+
+
+// ── Navegación móvil ─────────────────────────────────
+(function() {
+  const burger = document.querySelector('.burger');
+  const drawer = document.getElementById('drawer');
+  const scrim  = document.querySelector('[data-scrim]');
+  const cerrar = document.querySelector('[data-close]');
+  if (!burger || !drawer || !scrim) return;
+
+  let ultimoFoco = null;
+
+  function abrir() {
+    ultimoFoco = document.activeElement;
+    drawer.classList.add('open');
+    scrim.classList.add('open');
+    scrim.hidden = false;
+    burger.setAttribute('aria-expanded', 'true');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('nav-open');
+    const primero = drawer.querySelector('a, button');
+    if (primero) primero.focus();
+  }
+
+  function cerrarNav() {
+    drawer.classList.remove('open');
+    scrim.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('nav-open');
+    setTimeout(() => { scrim.hidden = true; }, 300);
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+
+  burger.addEventListener('click', () => {
+    drawer.classList.contains('open') ? cerrarNav() : abrir();
+  });
+  scrim.addEventListener('click', cerrarNav);
+  if (cerrar) cerrar.addEventListener('click', cerrarNav);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) cerrarNav();
+  });
+
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', cerrarNav));
+
+  // cierra al pasar a escritorio
+  window.matchMedia('(min-width: 1001px)').addEventListener('change', (e) => {
+    if (e.matches && drawer.classList.contains('open')) cerrarNav();
+  });
+})();
+
 
 // ── Tipografias intercambiables ──
 var FUENTES = {
