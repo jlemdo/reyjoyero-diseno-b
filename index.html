@@ -1,949 +1,533 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<title>Rey Joyero — Calibre 18k</title>
+<meta name="color-scheme" content="light">
+<title>Rey Joyero — Taller de Oro</title>
 <style>
-
-/* ═══════════ BASE RESPONSIVE (estandares actuales) ═══════════ */
-
-html {
-  -webkit-text-size-adjust: 100%;   /* iOS no infla el texto en landscape */
-  text-size-adjust: 100%;
-  scroll-behavior: smooth;
-}
-
-/* Media fluida por defecto: nunca desborda su contenedor */
-img, video, svg, picture, canvas {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* Evita que palabras largas rompan el layout en pantallas chicas */
-h1, h2, h3, p, a, li, button, summary { overflow-wrap: break-word; }
-
-/* Areas tactiles: minimo 44x44 CSS px (WCAG 2.2 / HIG de Apple) */
-@media (pointer: coarse) {
-  button, .btn, .opt, .chip, a.card, .ctl__pages button, .ctl__fonts button {
-    min-height: 44px;
-  }
-  .ctl__sw button { min-width: 44px; min-height: 44px; }
-}
-
-/* Hover solo donde existe puntero fino: en tactil no se queda pegado */
-@media (hover: none) {
-  .card__add, .qadd { transform: none; position: static; width: 100%; }
-  .card:hover .card__media img,
-  .card:hover .card__m img,
-  .cat:hover img,
-  .ugc:hover img { transform: none; }
-}
-
 /* ═══════════════════════════════════════════════════════════════
-   EL REY JOYERO · DISEÑO B — URBANO MODERNO
-   3 paletas intercambiables · Denso, modular, alto contraste
+   EL REY JOYERO · v2 DISEÑO B — EDITORIAL
+   Grid roto por contenido · líneas estructurales · fondo blanco
    ═══════════════════════════════════════════════════════════════ */
 
-/* ---------- PALETA 1 · ORO REAL ---------- */
-:root,
-[data-palette="oro"] {
-  --ground:      #0a0a0a;
-  --panel:       #131313;
-  --panel-2:     #1b1a17;
-  --accent:      #c9a227;
-  --accent-hi:   #f0cf5a;
-  --accent-lo:   #7d6323;
-  --ink:         #ffffff;
-  --ink-mute:    #8f8b82;
-  --line:        #2a2823;
-  --line-hot:    #c9a227;
-  --sale:        #ff5c35;
-  --ok:          #4ea672;
-  --chip:        #201e1a;
+:root {
+  --f-display: 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --f-body:    'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --f-num:     'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --tr: -.035em;
+  --wd: 750;
 }
-/* ---------- PALETA 2 · ÓNIX & CHAMPAGNE ---------- */
-[data-palette="onix"] {
-  --ground:      #0c0e11;
-  --panel:       #14171c;
-  --panel-2:     #1c2027;
-  --accent:      #d4c9a8;
-  --accent-hi:   #f2ebd6;
-  --accent-lo:   #857c63;
-  --ink:         #ffffff;
-  --ink-mute:    #868d98;
-  --line:        #262b33;
-  --line-hot:    #d4c9a8;
-  --sale:        #e0703f;
-  --ok:          #4ea672;
-  --chip:        #1e232a;
+
+/* ACENTO 1 · ORO CLÁSICO */
+:root, [data-tone="oro"] {
+  --accent: #8a6a1e; --accent-deep: #6b5117; --accent-soft: #f7f0dd; --accent-line: #ded0a9;
 }
-/* ---------- PALETA 3 · CACAO & ORO ROSA ---------- */
-[data-palette="cacao"] {
-  --ground:      #120c0a;
-  --panel:       #1c1411;
-  --panel-2:     #251a16;
-  --accent:      #c98b6b;
-  --accent-hi:   #edb694;
-  --accent-lo:   #7e553f;
-  --ink:         #ffffff;
-  --ink-mute:    #9c8880;
-  --line:        #33231d;
-  --line-hot:    #c98b6b;
-  --sale:        #e07a4a;
-  --ok:          #5fa87c;
-  --chip:        #261a15;
+/* ACENTO 2 · ÁMBAR CÁLIDO */
+[data-tone="ambar"] {
+  --accent: #a35d2a; --accent-deep: #7d451e; --accent-soft: #faeee4; --accent-line: #e6cdb8;
+}
+/* ACENTO 3 · TINTA (oro mínimo) */
+[data-tone="tinta"] {
+  --accent: #1f1f1f; --accent-deep: #000; --accent-soft: #f1f1f1; --accent-line: #d4d4d4;
 }
 
 :root {
-  --font-display: 'Archivo Black','Arial Black','Helvetica Neue',Impact,sans-serif;
-  --font-body: 'Barlow','Roboto Condensed','Segoe UI',system-ui,sans-serif;
+  --ink: #111010; --ink-2: #504d47; --ink-3: #8a867c;
+  --bg: #ffffff; --paper: #f8f6f1;
+  --line: #1a1a1a; --hair: #e4e1da;
+  --ok: #2c6b44; --sale: #a02d1a;
+  --r: 6px;
 }
 
 *,*::before,*::after { box-sizing: border-box; }
-
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
-  margin: 0;
-  background: var(--ground);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  transition: background .45s ease;
-  overflow-x: hidden;
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  padding-top: var(--ctl-h, 52px);
 }
+img, svg { max-width: 100%; height: auto; display: block; }
+h1,h2,h3 { font-family: var(--f-display); font-weight: var(--wd); letter-spacing: var(--tr); line-height: 1.02; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.wrap { width: min(1300px, 100% - 2.5rem); margin-inline: auto; }
+@media (max-width: 700px) { .wrap { width: min(1300px, 100% - 1.8rem); } }
 
-h1,h2,h3,.display {
-  font-family: var(--font-display);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -.02em;
-  line-height: .92;
-  margin: 0;
-  text-wrap: balance;
+.kick {
+  font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--ink-3); display: inline-flex; align-items: center; gap: .55rem;
 }
+.kick::before { content: ''; width: 22px; height: 1px; background: var(--accent); }
 
-.kicker {
-  font-size: .64rem; font-weight: 700; letter-spacing: .26em;
-  text-transform: uppercase; color: var(--accent);
-}
-.wrap { width: min(1340px, 94vw); margin-inline: auto; }
+/* ═══ BARRA PREVIEW ═══ */
+.ctl { position: fixed; inset: 0 0 auto 0; z-index: 1000; background: #111010; color: #fff; padding-top: env(safe-area-inset-top,0); }
+.ctl__in { display: flex; align-items: center; justify-content: center; gap: 1.4rem; padding: .5rem 1rem; flex-wrap: wrap; }
+.ctl__lab { font-size: .66rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #8b877c; }
+.ctl__sep { width: 1px; height: 20px; background: rgba(255,255,255,.18); }
+.ctl__g { display: flex; align-items: center; gap: .5rem; }
+.seg { display: flex; gap: 2px; background: rgba(255,255,255,.09); padding: 2px; }
+.seg button { padding: .5rem 1rem; border: 0; background: transparent; color: #ccc8bc; font-family: inherit; font-size: .76rem; font-weight: 600; cursor: pointer; transition: .18s; white-space: nowrap; }
+.seg button:hover { color: #fff; }
+.seg button[aria-pressed="true"] { background: #fff; color: #111; }
+.seg button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.tones { display: flex; gap: .4rem; }
+.tones button { width: 26px; height: 26px; padding: 0; cursor: pointer; border: 2px solid rgba(255,255,255,.3); transition: .18s; }
+.tones button:hover { transform: scale(1.12); }
+.tones button[aria-pressed="true"] { border-color: #fff; transform: scale(1.12); }
+.t-oro { background:#a8842c; } .t-ambar { background:#a35d2a; } .t-tinta { background:#1f1f1f; }
 
+/* ═══ TOPBAR ═══ */
+.top { border-bottom: 1px solid var(--line); background: var(--bg); }
+.top__in { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; padding: .55rem 0; font-size: .76rem; letter-spacing: .01em; }
+.top__in b { font-weight: 700; }
 
-/* ═══════════ TICKER ═══════════ */
-.ticker {
-  background: var(--accent); color: #000;
-  overflow: hidden; white-space: nowrap; padding: .5rem 0;
-  font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
-}
-.ticker__track { display: inline-flex; gap: 3rem; animation: slide 26s linear infinite; }
-.ticker__track span::before { content: '◆'; margin-right: 3rem; }
-@keyframes slide { to { transform: translateX(-50%); } }
+/* ═══ HEADER ═══ */
+.hd { position: sticky; top: var(--ctl-h,52px); z-index: 90; background: var(--bg); border-bottom: 1px solid var(--line); }
+.hd__in { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1rem 0; }
+.logo { font-family: var(--f-display); font-weight: 800; font-size: 1.3rem; letter-spacing: -.03em; text-decoration: none; white-space: nowrap; }
+.logo em { font-style: normal; color: var(--accent); }
+.nav { display: flex; gap: 1.8rem; }
+.nav > a { font-size: .84rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; padding: .35rem 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+.nav > a:hover { border-bottom-color: var(--accent); }
+.hd__a { display: flex; gap: .3rem; align-items: center; }
+.ico { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; cursor: pointer; color: var(--ink); }
+.ico:hover { color: var(--accent); }
+.ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.burger { display: none; }
 
-/* ═══════════ HEADER ═══════════ */
-.hd {
-  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
-  padding: 1.1rem 0; border-bottom: 1px solid var(--line); position: relative;
-}
-.logo { font-family: var(--font-display); font-size: 1.4rem; text-transform: uppercase; letter-spacing: -.03em; }
-.logo span { color: var(--accent); }
-.mnav { display: flex; gap: 1.5rem; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.mnav a { color: var(--ink); text-decoration: none; position: relative; padding-bottom: 3px; white-space: nowrap; }
-.mnav a::after { content:''; position:absolute; left:0; bottom:0; width:0; height:2px; background: var(--accent); transition: width .25s; }
-.mnav a:hover::after { width: 100%; }
-.hd__r { display: flex; gap: 1rem; align-items: center; font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.bag { background: var(--accent); color:#000; padding: .5rem 1rem; cursor: pointer; }
-
-/* ═══════════ HERO ═══════════ */
-.hero { position: relative; padding: 0; border-bottom: 1px solid var(--line); }
-.hero__in { display: grid; grid-template-columns: 1fr 1fr; min-height: 78svh; }
-.hero__l { padding: 4rem 0 4rem; display: flex; flex-direction: column; justify-content: center; }
-.hero h1 { font-size: clamp(3rem, 8vw, 7.2rem); }
-.hero h1 .out {
-  -webkit-text-stroke: 2px var(--accent); color: transparent;
-  display: block;
-}
-.hero__sub { color: var(--ink-mute); max-width: 42ch; margin: 1.6rem 0 0; font-size: 1.02rem; }
-.hero__cta { display: flex; gap: .8rem; margin-top: 2.2rem; flex-wrap: wrap; }
-.hero__r { position: relative; }
-.hero__r img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero__stat {
-  position: absolute; right: 0; bottom: 0; z-index: 3;
-  background: var(--accent); color: #000; padding: 1.1rem 1.6rem;
-  display: flex; gap: 1.8rem;
-}
-.hero__stat b { display: block; font-family: var(--font-display); font-size: 1.5rem; line-height: 1; }
-.hero__stat small { font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  padding: 1rem 2rem; font-family: inherit; font-size: .76rem; font-weight: 800;
-  letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
-  border: 2px solid var(--accent); background: var(--accent); color: #000;
-  cursor: pointer; transition: background .2s, color .2s, transform .15s;
-}
-.btn:hover { background: var(--accent-hi); border-color: var(--accent-hi); transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--accent-lo); }
-.btn--o { background: transparent; color: var(--accent); }
-.btn--o:hover { background: var(--accent); color:#000; }
+/* ═══ BOTONES ═══ */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font-family: inherit; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 1rem 2rem; min-height: 52px; border-radius: var(--r); border: 1.5px solid var(--ink); background: var(--ink); color: #fff; text-decoration: none; cursor: pointer; transition: .2s; }
+.btn:hover { background: var(--accent); border-color: var(--accent); }
+.btn--o { background: transparent; color: var(--ink); }
+.btn--o:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 .btn--w { width: 100%; }
 
-/* ═══════════ MARQUEE DE CONFIANZA ═══════════ */
-.strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(190px, 45%), 1fr));
-  border-bottom: 1px solid var(--line);
-}
-.strip div { padding: 1.5rem 1.2rem; border-right: 1px solid var(--line); }
-.strip div:last-child { border-right: 0; }
-.strip b { display:block; font-family:var(--font-display); font-size:.9rem; text-transform: uppercase; margin-bottom:.2rem; }
-.strip small { color: var(--ink-mute); font-size: .78rem; }
+/* ═══ HERO EDITORIAL ═══ */
+.hero { border-bottom: 1px solid var(--line); }
+.hero__in { display: grid; grid-template-columns: .85fr 1.15fr; min-height: 74svh; }
+.hero__l { padding: clamp(2.5rem,5vw,4.5rem) clamp(2rem,4vw,3.5rem) clamp(2.5rem,5vw,4.5rem) 0; display: flex; flex-direction: column; justify-content: center; border-right: 1px solid var(--line); }
+.hero h1 { font-size: clamp(2.5rem,5.4vw,4.4rem); margin: 1.2rem 0 1.3rem; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero__p { color: var(--ink-2); font-size: 1.05rem; max-width: 40ch; }
+.hero__cta { display: flex; gap: .7rem; margin-top: 2.2rem; flex-wrap: wrap; }
+.hero__r { position: relative; overflow: hidden; background: var(--paper); }
+.hero__r img { width: 100%; height: 100%; object-fit: cover; min-height: 420px; }
+.hero__meta { position: absolute; left: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); border-right: 1px solid var(--line); display: flex; }
+.hero__meta div { padding: .9rem 1.4rem; border-right: 1px solid var(--hair); }
+.hero__meta div:last-child { border-right: 0; }
+.hero__meta b { display: block; font-family: var(--f-num); font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
+.hero__meta span { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .1em; }
 
-/* ═══════════ SECCIONES ═══════════ */
-section { padding: clamp(2.4rem, 6vw, 4.5rem) 0; }
-.sh { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 2.2rem; flex-wrap: wrap; }
+/* ═══ MARQUESINA DE VALORES ═══ */
+.vals { border-bottom: 1px solid var(--line); overflow: hidden; }
+.vals__t { display: flex; gap: 3rem; padding: .8rem 0; white-space: nowrap; animation: run 32s linear infinite; }
+.vals__t span { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 3rem; }
+.vals__t span::after { content: '◆'; color: var(--accent); font-size: .6rem; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* ═══ SECCIONES ═══ */
+section { padding: clamp(3rem,6vw,5rem) 0; }
+.sh { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding-bottom: 1.4rem; margin-bottom: 2.2rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .sh h2 { font-size: clamp(1.9rem,4vw,3rem); }
-.sh a { color: var(--accent); text-decoration: none; font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+.sh__r { display: flex; align-items: center; gap: 1rem; }
+.sh a { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--accent); display: inline-flex; align-items: center; min-height: 44px; }
 
-/* ═══════════ PRODUCTOS ═══════════ */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 1px; background: var(--line); border: 1px solid var(--line);
-}
-.card { background: var(--ground); text-decoration: none; color: inherit; display: block; position: relative; transition: background .25s; }
-.card:hover { background: var(--panel); }
-.card__m { position: relative; overflow: hidden; aspect-ratio: 1; background: var(--panel-2); }
-.card__m img { width:100%; height:100%; object-fit: cover; transition: transform .5s ease; }
-.card:hover .card__m img { transform: scale(1.06); }
-.tag {
-  position: absolute; top: 0; left: 0; z-index: 2;
-  background: var(--sale); color: #fff; font-size: .6rem; font-weight: 800;
-  letter-spacing: .1em; text-transform: uppercase; padding: .3rem .6rem;
-}
-.tag--new { background: var(--accent); color: #000; }
-.card__b { padding: .95rem 1rem 1.2rem; }
-.card__n { font-size: .85rem; font-weight: 600; margin-bottom: .4rem; line-height: 1.3; }
-.card__p { display: flex; align-items: baseline; gap: .5rem; font-variant-numeric: tabular-nums; }
-.card__p b { font-family: var(--font-display); font-size: 1.05rem; color: var(--accent); }
-.card__p s { color: var(--ink-mute); font-size: .8rem; }
-.card__r { font-size: .7rem; color: var(--accent); margin-top: .35rem; }
-.card__r span { color: var(--ink-mute); }
-.qadd {
-  position: absolute; inset: auto 0 0 0; background: var(--accent); color:#000; border:0;
-  font-family: inherit; font-size: .68rem; font-weight: 800; letter-spacing: .14em;
-  text-transform: uppercase; padding: .75rem; cursor: pointer;
-  transform: translateY(100%); transition: transform .28s ease;
-}
-.card:hover .qadd { transform: translateY(0); }
+/* ═══ GRID EDITORIAL — 3 desktop / 2 móvil, roto por bloque editorial ═══ */
+.grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border-top: 1px solid var(--hair); border-left: 1px solid var(--hair); }
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2,1fr); } }
 
+.card { position: relative; display: block; text-decoration: none; color: inherit; padding: 1.1rem; border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); transition: background .25s; }
+.card:hover { background: var(--paper); }
+.card__m { position: relative; overflow: hidden; background: var(--paper); aspect-ratio: 1/1.05; margin-bottom: .9rem; border-radius: var(--r); }
+.card__m img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.3,1); }
+.card:hover .card__m img { transform: scale(1.05); }
+.tag { position: absolute; top: .6rem; left: .6rem; z-index: 2; background: var(--sale); color: #fff; font-size: .7rem; font-weight: 700; padding: .28rem .5rem; border-radius: 3px; }
+.tag--n { background: var(--ink); }
+.card__t { font-size: .96rem; font-weight: 600; margin-bottom: .3rem; line-height: 1.3; }
+.card__r { font-size: .8rem; color: var(--ink-3); margin-bottom: .4rem; }
+.card__r i { color: var(--accent); font-style: normal; letter-spacing: -.06em; }
+.card__p { display: flex; align-items: baseline; gap: .5rem; font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.card__p b { font-size: 1.02rem; font-weight: 700; }
+.card__p s { color: var(--ink-3); font-size: .86rem; }
+/* selector de talla visible en la tarjeta (patrón Ring Concierge) */
+.card__v { display: flex; gap: .3rem; margin-top: .6rem; flex-wrap: wrap; }
+.card__v span { font-size: .72rem; border: 1px solid var(--hair); padding: .25rem .45rem; border-radius: 3px; color: var(--ink-3); }
+.card:hover .card__v span { border-color: var(--accent-line); }
 
-/* TABS DE COLECCIONES */
-.tabnav { display:flex; gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:2rem; flex-wrap:wrap; }
-.tabnav button {
-  flex:1; min-width:130px; background:var(--ground); border:0; color:var(--ink-mute);
-  font-family:var(--font-display); font-size:.82rem; text-transform:uppercase;
-  padding:1rem .8rem; cursor:pointer; transition:.2s;
-}
-.tabnav button:hover { color:var(--ink); background:var(--panel); }
-.tabnav button[aria-pressed="true"] { background:var(--accent); color:#000; }
-.tabpane { display:none; }
-.tabpane.on { display:block; }
+/* bloque editorial dentro del grid */
+.ed-tile { grid-column: span 1; position: relative; overflow: hidden; border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); background: var(--ink); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; min-height: 340px; }
+.ed-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.ed-tile__c { position: relative; z-index: 2; padding: 1.6rem; }
+.ed-tile h3 { font-size: 1.5rem; margin-bottom: .5rem; }
+.ed-tile p { font-size: .9rem; opacity: .85; margin-bottom: 1rem; }
+.ed-tile a { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; display: inline-flex; min-height: 44px; align-items: center; }
 
-/* CATEGORIAS */
-.cats { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.cat { position: relative; overflow: hidden; min-height: 320px; text-decoration: none; display: block; background: var(--panel); }
-.cat:first-child { grid-row: span 2; }
-.cat img { width:100%; height:100%; object-fit: cover; position: absolute; inset:0; transition: transform .6s; }
+/* ═══ CATEGORÍAS EN FILA ═══ */
+.cats { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); border: 1px solid var(--hair); }
+.cat { position: relative; display: block; text-decoration: none; aspect-ratio: 3/3.5; overflow: hidden; border-right: 1px solid var(--hair); }
+.cat:last-child { border-right: 0; }
+.cat img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.3,1); }
 .cat:hover img { transform: scale(1.05); }
-.cat::after { content:''; position:absolute; inset:0; background: linear-gradient(to top, rgba(0,0,0,.9), transparent 65%); }
-.cat__t { position: absolute; left: 1.3rem; bottom: 1.2rem; z-index: 2; }
-.cat__t h3 { font-size: 1.5rem; color:#fff; }
-.cat__t span { font-size: .62rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.cat::after { content:''; position:absolute; inset:0; background: linear-gradient(to top, rgba(0,0,0,.75), transparent 52%); }
+.cat__l { position: absolute; left: 1.1rem; right: 1.1rem; bottom: 1rem; z-index: 2; color: #fff; }
+.cat__l h3 { font-size: 1.3rem; }
+.cat__l span { font-size: .78rem; opacity: .88; }
 
-/* ═══════════ UGC ═══════════ */
-.ugc-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(150px, 45%), 1fr));
-  gap: 1px; background: var(--line); border: 1px solid var(--line);
-}
-.ugc { position: relative; aspect-ratio: 9/16; overflow: hidden; background: var(--panel-2); cursor: pointer; }
-.ugc img { width:100%; height:100%; object-fit: cover; transition: transform .5s; }
-.ugc:hover img { transform: scale(1.05); }
-.ugc__ov { position:absolute; inset:0; display:grid; place-items:center; background: linear-gradient(to top, rgba(0,0,0,.7), transparent 55%); }
-.ugc__ov i {
-  width: 44px; height: 44px; border: 2px solid var(--accent); color: var(--accent);
-  display: grid; place-items: center; font-style: normal; font-size: .68rem; padding-left: 3px;
-  background: rgba(0,0,0,.4);
-}
-.ugc__u { position: absolute; left:.6rem; bottom:.6rem; z-index:2; color:#fff; font-size:.66rem; font-weight:700; }
+/* ═══ PROCESO ═══ */
+.proc { background: var(--paper); border-block: 1px solid var(--line); }
+.proc__g { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr)); gap: 0; }
+.proc__i { padding: 1.8rem 1.5rem; border-right: 1px solid var(--hair); }
+.proc__i:last-child { border-right: 0; }
+.proc__n { font-family: var(--f-num); font-size: 2.4rem; font-weight: 800; letter-spacing: -.04em; color: var(--accent); line-height: 1; margin-bottom: .7rem; }
+.proc__i b { display: block; font-size: 1.02rem; font-weight: 700; margin-bottom: .3rem; }
+.proc__i p { font-size: .9rem; color: var(--ink-2); }
 
-/* ═══════════ COMPARATIVA ═══════════ */
-.vs {
-  background: var(--panel); border: 1px solid var(--line);
-  overflow-x: auto; -webkit-overflow-scrolling: touch;
-}
-.vs__row { min-width: 420px; }
-.vs__row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; border-bottom: 1px solid var(--line); }
-.vs__row:last-child { border-bottom: 0; }
-.vs__row > div { padding: 1rem 1.2rem; font-size: .88rem; border-right: 1px solid var(--line); }
-.vs__row > div:last-child { border-right: 0; }
-.vs__head > div { font-family:var(--font-display); font-size:.78rem; text-transform: uppercase; background: var(--panel-2); }
-.vs__head > div:nth-child(2) { color: var(--accent); }
-.yes { color: var(--ok); font-weight: 700; }
-.no  { color: var(--ink-mute); }
+/* ═══ RESEÑAS ═══ */
+.revs { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(290px,100%),1fr)); border: 1px solid var(--hair); }
+.rev { padding: 1.6rem; border-right: 1px solid var(--hair); }
+.rev:last-child { border-right: 0; }
+.rev__s { color: var(--accent); margin-bottom: .7rem; letter-spacing: -.06em; }
+.rev p { font-size: .98rem; line-height: 1.6; margin-bottom: 1rem; }
+.rev__a { font-size: .84rem; color: var(--ink-3); }
+.rev__a b { color: var(--ink); }
+.rev__v { color: var(--ok); font-size: .78rem; }
 
-/* ═══════════ PRODUCTO ═══════════ */
-.pdp { display: grid; grid-template-columns: 1.1fr .9fr; gap: 0; border: 1px solid var(--line); }
-.pdp__gal { border-right: 1px solid var(--line); }
-.pdp__hero { position: relative; background: var(--panel-2); }
-.pdp__hero img { width:100%; aspect-ratio: 1/1.05; object-fit: cover; display: block; }
-.pdp__strip { display: grid; grid-template-columns: repeat(4,1fr); gap:1px; background: var(--line); border-top: 1px solid var(--line); }
-.pdp__strip img { width:100%; aspect-ratio:1; object-fit: cover; cursor: pointer; opacity:.5; transition: opacity .2s; display:block; background: var(--panel-2); }
-.pdp__strip img:hover, .pdp__strip img.on { opacity: 1; }
-.pdp__info { padding: 2.2rem; }
-.pdp__info h1 { font-size: clamp(1.9rem,3.6vw,2.9rem); margin: .5rem 0 .8rem; }
-.rate { display: flex; gap: .5rem; align-items: center; font-size: .8rem; color: var(--accent); }
-.rate span { color: var(--ink-mute); }
-.price { display: flex; align-items: baseline; gap: .8rem; margin: 1.4rem 0; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
-.price b { font-family:var(--font-display); font-size: 2.4rem; color: var(--accent); }
-.price s { color: var(--ink-mute); font-size: 1rem; }
-.price em { font-style: normal; background: var(--sale); color:#fff; font-size:.66rem; font-weight:800; letter-spacing:.1em; padding:.3rem .6rem; text-transform: uppercase; }
-.ol { font-size: .68rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); margin: 1.5rem 0 .6rem; }
+/* ═══ PDP ═══ */
+.pdp { display: grid; grid-template-columns: 1.12fr .88fr; border: 1px solid var(--hair); margin-top: 2rem; }
+.gal { border-right: 1px solid var(--hair); padding: 1.2rem; display: grid; grid-template-columns: 76px 1fr; gap: 1rem; align-items: start; }
+.gal__t { display: grid; gap: .55rem; }
+.gal__t button { padding: 0; border: 1.5px solid transparent; background: var(--paper); overflow: hidden; cursor: pointer; aspect-ratio: 1; border-radius: var(--r); }
+.gal__t button.on { border-color: var(--accent); }
+.gal__t img { width: 100%; height: 100%; object-fit: cover; }
+.gal__m { background: var(--paper); overflow: hidden; border-radius: var(--r); }
+.gal__m img { width: 100%; aspect-ratio: 1/1.08; object-fit: cover; }
+.pinf { padding: clamp(1.5rem,3vw,2.4rem); }
+.pinf h1 { font-size: clamp(1.9rem,3.6vw,2.7rem); margin: .5rem 0 .6rem; }
+.prat { font-size: .88rem; color: var(--ink-2); margin-bottom: 1.2rem; }
+.prat i { color: var(--accent); font-style: normal; letter-spacing: -.06em; }
+.prat a { color: var(--accent); }
+.ppr { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.ppr b { font-size: 2.2rem; font-weight: 800; letter-spacing: -.03em; }
+.ppr s { color: var(--ink-3); font-size: 1.05rem; }
+.ppr em { font-style: normal; background: var(--sale); color: #fff; font-size: .76rem; font-weight: 700; padding: .25rem .5rem; border-radius: 3px; }
+.ptax { font-size: .82rem; color: var(--ink-3); margin-top: .3rem; }
+.ol { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 1.6rem 0 .6rem; display: flex; justify-content: space-between; }
+.ol a { font-size: .74rem; color: var(--accent); text-transform: none; letter-spacing: 0; }
 .opts { display: flex; gap: .5rem; flex-wrap: wrap; }
-.opt {
-  padding: .7rem 1.2rem; border: 2px solid var(--line); background: var(--chip); color: var(--ink);
-  font-family: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; transition: .2s;
-}
-.opt:hover { border-color: var(--accent); }
-.opt[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #000; }
+.opt { min-height: 48px; padding: .7rem 1.3rem; border: 1.5px solid var(--hair); background: #fff; font-family: inherit; font-size: .94rem; border-radius: var(--r); cursor: pointer; transition: .2s; }
+.opt:hover { border-color: var(--ink-3); }
+.opt[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; font-weight: 600; }
 .buy { display: grid; gap: .6rem; margin-top: 1.8rem; }
-.msi { border: 2px solid var(--accent); background: var(--chip); padding: .9rem 1.1rem; margin-top: 1.1rem; font-size: .86rem; display:flex; gap:.8rem; align-items:center; }
-.msi b { color: var(--accent); }
-.tgrid { display: grid; grid-template-columns: repeat(2,1fr); gap:1px; background: var(--line); border: 1px solid var(--line); margin-top: 1.5rem; }
-.tgrid div { background: var(--ground); padding: .9rem; font-size: .78rem; color: var(--ink-mute); }
-.tgrid b { display:block; color: var(--ink); font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing:.06em; margin-bottom:.15rem; }
+.msi { display: flex; gap: .8rem; align-items: center; margin-top: 1.1rem; border: 1px solid var(--accent-line); background: var(--accent-soft); padding: .9rem 1.1rem; font-size: .9rem; border-radius: var(--r); }
+.ptr { display: grid; grid-template-columns: repeat(2,1fr); border: 1px solid var(--hair); margin-top: 1.4rem; }
+.ptr div { padding: .85rem 1rem; border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); font-size: .84rem; color: var(--ink-2); }
+.ptr div:nth-child(2n) { border-right: 0; }
+.ptr div:nth-last-child(-n+2) { border-bottom: 0; }
+.ptr b { display: block; color: var(--ink); font-weight: 700; font-size: .84rem; }
+details.ac { border-top: 1px solid var(--hair); }
+details.ac summary { list-style: none; cursor: pointer; padding: 1rem 0; min-height: 48px; display: flex; justify-content: space-between; align-items: center; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+details.ac summary::-webkit-details-marker { display: none; }
+details.ac summary::after { content: '+'; color: var(--accent); font-size: 1.2rem; font-weight: 400; }
+details.ac[open] summary::after { content: '−'; }
+details.ac p { color: var(--ink-2); padding-bottom: 1.1rem; font-size: .94rem; }
 
-details.ac { border-top: 1px solid var(--line); }
-details.ac summary {
-  cursor:pointer; padding: 1rem 0; list-style: none; display:flex;
-  justify-content: space-between; align-items:center;
-  font-size:.76rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
-}
-details.ac summary::-webkit-details-marker { display:none; }
-details.ac summary::after { content:'+'; color: var(--accent); font-size:1.1rem; }
-details.ac[open] summary::after { content:'−'; }
-details.ac p { color: var(--ink-mute); margin:0; padding-bottom: 1rem; font-size:.88rem; }
+/* ═══ COMPARATIVA ═══ */
+.vs { border: 1px solid var(--line); }
+.vs__sc { overflow-x: auto; }
+.vs table { width: 100%; border-collapse: collapse; min-width: 470px; }
+.vs th, .vs td { padding: .95rem 1.1rem; text-align: left; border-bottom: 1px solid var(--hair); font-size: .92rem; }
+.vs thead th { background: var(--ink); color: #fff; font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.vs thead th:nth-child(2) { color: var(--accent-line); }
+.vs tbody tr:last-child td { border-bottom: 0; }
+.vs .y { color: var(--ok); font-weight: 700; }
+.vs .n { color: var(--ink-3); }
 
-/* ═══════════ COLECCIÓN ═══════════ */
-.ch { padding: 3rem 0 1.6rem; }
-.ch h1 { font-size: clamp(2.4rem,6vw,4.6rem); }
-.ch p { color: var(--ink-mute); max-width: 58ch; margin-top: .8rem; }
-.fbar { display:flex; justify-content: space-between; gap:1rem; padding: 1rem 0; border-block: 1px solid var(--line); flex-wrap: wrap; }
-.chips { display:flex; gap:.4rem; flex-wrap: wrap; }
-.chip {
-  padding:.5rem 1rem; border:1px solid var(--line); background: var(--chip); color: var(--ink-mute);
-  font-family:inherit; font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:.2s;
-}
-.chip:hover { border-color: var(--accent); color: var(--ink); }
-.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color:#000; }
+/* ═══ COLECCIÓN ═══ */
+.ch { padding: 2.5rem 0 1.4rem; }
+.ch h1 { font-size: clamp(2.1rem,4.6vw,3.4rem); margin: .5rem 0 .6rem; }
+.ch p { color: var(--ink-2); max-width: 58ch; }
+.fb { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-block: 1px solid var(--line); flex-wrap: wrap; }
+.chips { display: flex; gap: .4rem; flex-wrap: wrap; }
+.chip { min-height: 44px; padding: .5rem 1.05rem; border: 1.5px solid var(--hair); background: #fff; color: var(--ink-2); font-family: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; border-radius: var(--r); transition: .2s; }
+.chip:hover { border-color: var(--ink-3); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 
-/* ═══════════ FOOTER ═══════════ */
-footer { background: var(--panel); border-top: 2px solid var(--accent); padding: 3.5rem 0 1.5rem; margin-top: 3rem; }
-.fg {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
-  gap: clamp(1.5rem, 3vw, 2rem);
-}
-.fg h4 { font-family:var(--font-display); font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color: var(--accent); margin:0 0 1rem; }
-.fg ul { list-style:none; padding:0; margin:0; display:grid; gap:.55rem; }
-.fg a { color: var(--ink-mute); text-decoration:none; font-size:.86rem; }
+/* ═══ FOOTER ═══ */
+footer { border-top: 1px solid var(--line); margin-top: 3rem; padding: clamp(2.5rem,5vw,3.5rem) 0 1.8rem; }
+.fg { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: clamp(1.5rem,3vw,2.5rem); }
+.fg h4 { font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 1rem; color: var(--accent); }
+.fg ul { list-style: none; padding: 0; margin: 0; }
+.fg a { color: var(--ink-2); text-decoration: none; font-size: .92rem; display: inline-flex; align-items: center; min-height: 40px; }
 .fg a:hover { color: var(--accent); }
-.flogo { font-family:var(--font-display); font-size:1.3rem; text-transform:uppercase; margin-bottom:.8rem; }
-.flogo span { color: var(--accent); }
-.wa { color: var(--accent) !important; font-weight: 800 !important; }
-.fb { margin-top: 2.5rem; padding-top: 1.2rem; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-size:.76rem; color: var(--ink-mute); }
+.fwa { color: var(--accent) !important; font-weight: 700; }
+.fbot { margin-top: 2.4rem; padding-top: 1.3rem; border-top: 1px solid var(--hair); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .84rem; color: var(--ink-3); }
 
-
-.page { display:none; }
-.page.on { display:block; }
-
-
-/* ═══════════ RESPONSIVE ═══════════ */
-
-/* Laptop chico */
-@media (max-width: 1200px) {
-  .grid { grid-template-columns: repeat(3,1fr); }
-  .ugc-row { grid-template-columns: repeat(4,1fr); }
-  .mnav { gap: 1rem; font-size: .72rem; }
-  .cats { grid-template-columns: repeat(2,1fr); }
-  .cat:first-child { grid-row: auto; }
-}
-
-/* Tablet */
-@media (max-width: 1050px) {
-  .hero__in { grid-template-columns: 1fr; min-height: auto; }
-  .hero__l { padding: 3rem 0; order: 2; }
-  .hero__r { min-height: 380px; order: 1; }
-  .pdp { grid-template-columns: 1fr; }
-  .pdp__gal { border-right: 0; border-bottom: 1px solid var(--line); }
-  .strip { grid-template-columns: repeat(2,1fr); }
-  .strip div:nth-child(2) { border-right: 0; }
-  .fg { grid-template-columns: repeat(2,1fr); }
-  .mnav { display: none; }
-  .hd__r span { display: none; }
-  section { padding: 3.5rem 0; }
-}
-
-/* Tablet vertical / movil grande */
-@media (max-width: 820px) {
-  .grid { grid-template-columns: repeat(2,1fr); }
-  .ugc-row { grid-template-columns: repeat(3,1fr); }
-  .ticker { font-size: .64rem; }
-  .price b { font-size: 2rem; }
-  .tabnav button { min-width: 100px; font-size: .74rem; padding: .8rem .5rem; }
-}
-
-/* Movil */
-@media (max-width: 620px) {
-  .wrap { width: 94vw; }
-  .cats { grid-template-columns: 1fr; }
-  .cat { min-height: 240px; }
-  .ugc-row { grid-template-columns: repeat(2,1fr); }
-  .vs__row { grid-template-columns: 1.1fr .9fr .9fr; }
-  .vs__row > div { padding: .65rem .5rem; font-size: .74rem; }
-  .vs__head > div { font-size: .66rem; }
-  .fg { grid-template-columns: 1fr; gap: 1.8rem; }
-  .fb { flex-direction: column; gap: .5rem; }
-  .pdp__info { padding: 1.5rem; }
-  .tgrid { grid-template-columns: 1fr; }
-  .hero__cta { width: 100%; }
-  .hero__cta .btn { flex: 1; justify-content: center; }
-  .hero__stat { padding: .8rem 1rem; gap: 1.2rem; }
-  .hero__stat b { font-size: 1.2rem; }
-  .sh { flex-direction: column; align-items: flex-start; gap: 1rem; }
-  .sh h2 { font-size: 1.8rem; }
-  section { padding: 2.8rem 0; }
-  .fbar { flex-direction: column; align-items: flex-start; }
-}
-
-/* Movil chico */
-@media (max-width: 400px) {
-  .grid { grid-template-columns: 1fr; }
-  .ugc-row { grid-template-columns: repeat(2,1fr); }
-  .logo { font-size: 1.1rem; }
-  .hero h1 { font-size: 2.5rem; }
-  .hero__stat { position: static; width: 100%; justify-content: space-around; }
-  .vs__row > div { padding: .55rem .4rem; font-size: .68rem; }
-}
-
-
-/* Legibilidad minima en movil: nada de texto bajo 10px */
-@media (max-width: 620px) {
-  .tag, .tag--new { font-size: .68rem; padding: .3rem .55rem; }
-  .cat__t span { font-size: .68rem; }
-  .hero__stat small { font-size: .66rem; }
-  .strip small { font-size: .8rem; }
-  .card__r { font-size: .74rem; }
-  .kicker { font-size: .70rem; letter-spacing: .2em; }
-  .ticker { font-size: .68rem; }
-}
-@media (max-width: 400px) {
-}
-
-
-/* Enlaces de lista: area tactil comoda en movil (WCAG 2.2 target size) */
-@media (pointer: coarse) {
-  .foot-grid ul a, .fg ul a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-    padding-block: .15rem;
-  }
-  .foot-grid ul, .fg ul { gap: .1rem; }
-  .nav a, .mnav a { padding-block: .5rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-}
-
-
-/* ═══════════ BARRA DE CONTROL (preview) ═══════════ */
-.ctl {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-  background: #000; border-bottom: 1px solid rgba(255,255,255,.14);
-  font-family: 'Barlow','Segoe UI',system-ui,sans-serif;
-}
-.ctl__in {
-  display: flex; align-items: center; justify-content: center;
-  gap: 1.6rem; padding: .5rem 1rem; flex-wrap: wrap;
-}
-.ctl__grp { display: flex; align-items: center; gap: .55rem; }
-.ctl__lab {
-  font-size: .68rem; font-weight: 700; letter-spacing: .18em;
-  text-transform: uppercase; color: #8a8a8a; white-space: nowrap;
-}
-.ctl__sep { width: 1px; height: 22px; background: rgba(255,255,255,.16); }
-
-/* --- paginas (destacado, es lo mas usado) --- */
-.ctl__pages { display: flex; gap: 2px; background: rgba(255,255,255,.07); padding: 2px; border-radius: 2px; }
-.ctl__pages button {
-  padding: .5rem 1.1rem; border: 0; background: transparent; color: #b9b9b9;
-  font-family: inherit; font-size: .72rem; font-weight: 700;
-  letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
-  transition: background .18s, color .18s; white-space: nowrap;
-}
-.ctl__pages button:hover { color: #fff; }
-.ctl__pages button[aria-pressed="true"] { background: var(--accent); color: #000; }
-.ctl__pages button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-
-/* --- paletas --- */
-.ctl__sw { display: flex; gap: .4rem; }
-.ctl__sw button {
-  width: 28px; height: 28px; padding: 0; cursor: pointer;
-  border: 2px solid rgba(255,255,255,.25); border-radius: 50%;
-  transition: transform .18s, border-color .18s;
-}
-.ctl__sw button:hover { transform: scale(1.12); }
-.ctl__sw button[aria-pressed="true"] { border-color: currentColor; transform: scale(1.12); }
-.ctl__sw button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.p-oro   { background: linear-gradient(135deg,#0d0d0d 50%,#c9a227 50%); color:#c9a227; }
-.p-onix  { background: linear-gradient(135deg,#101216 50%,#d4c9a8 50%); color:#d4c9a8; }
-.p-cacao { background: linear-gradient(135deg,#17100e 50%,#c98b6b 50%); color:#c98b6b; }
-
-/* --- tipografias --- */
-.ctl__fonts { display: flex; gap: 2px; background: rgba(255,255,255,.07); padding: 2px; border-radius: 2px; }
-.ctl__fonts button {
-  padding: .45rem .85rem; border: 0; background: transparent; color: #b9b9b9;
-  font-size: .78rem; cursor: pointer; transition: background .18s, color .18s; white-space: nowrap;
-}
-.ctl__fonts button:hover { color: #fff; }
-.ctl__fonts button[aria-pressed="true"] { background: rgba(255,255,255,.9); color: #000; }
-.ctl__fonts button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+/* ═══ NAV MÓVIL ═══ */
+.scrim { position: fixed; inset: 0; z-index: 1100; background: rgba(17,16,16,.55); opacity: 0; visibility: hidden; transition: .3s; }
+.scrim.open { opacity: 1; visibility: visible; }
+.drawer { position: fixed; top: 0; bottom: 0; left: 0; z-index: 1200; width: min(86vw,380px); background: #fff; transform: translateX(-100%); transition: transform .32s cubic-bezier(.32,.72,0,1); display: flex; flex-direction: column; overscroll-behavior: contain; padding-top: env(safe-area-inset-top,0); padding-bottom: env(safe-area-inset-bottom,0); }
+.drawer.open { transform: translateX(0); }
+.drawer__h { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.2rem; border-bottom: 1px solid var(--line); }
+.drawer__b { flex: 1; overflow-y: auto; padding-bottom: 1.5rem; }
+.drawer__g { padding: 1.3rem 1.2rem .4rem; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.drawer__s { display: grid; padding: 0 1.2rem; }
+.drawer__s a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; color: var(--ink-2); text-decoration: none; font-size: 1rem; }
+.drawer__s a span { color: var(--ink-3); font-size: .84rem; }
+.drawer__l { display: flex; align-items: center; min-height: 54px; padding: .5rem 1.2rem; text-decoration: none; font-size: 1.05rem; font-weight: 600; border-top: 1px solid var(--hair); }
+.drawer__f { padding: 1.1rem 1.2rem; border-top: 1px solid var(--line); }
+.drawer__f a { display: flex; align-items: center; gap: .5rem; min-height: 48px; color: var(--accent); font-weight: 700; text-decoration: none; }
+body.locked { overflow: hidden; }
 
 @media (max-width: 900px) {
-  .ctl__in { gap: .9rem; padding: .45rem .6rem; }
-  .ctl__sep { display: none; }
-  .ctl__lab { display: none; }
-  .ctl__pages button { padding: .45rem .8rem; font-size: .68rem; letter-spacing: .08em; }
-  .ctl__fonts button { padding: .4rem .6rem; font-size: .72rem; }
-  .ctl__sw button { width: 25px; height: 25px; }
+  .burger { display: grid; }
+  .nav { display: none; }
+  .hero__in, .pdp { grid-template-columns: 1fr; }
+  .hero__l { border-right: 0; border-bottom: 1px solid var(--line); padding: 2.5rem 0; order: 2; }
+  .hero__r { order: 1; }
+  .hero__r img { min-height: 340px; }
+  .hero__meta { position: static; border-right: 0; }
+  .gal { border-right: 0; border-bottom: 1px solid var(--hair); grid-template-columns: 1fr; }
+  .gal__t { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .ed-tile { grid-column: span 2; min-height: 260px; }
+  .fg { grid-template-columns: repeat(2,1fr); }
+  .top__in { gap: 1.2rem; font-size: .72rem; }
 }
 @media (max-width: 560px) {
+  .fg { grid-template-columns: 1fr; }
+  .ptr { grid-template-columns: 1fr; }
+  .ptr div { border-right: 0; }
+  .hero__cta { flex-direction: column; }
+  .hero__cta .btn { width: 100%; }
+  .fb { flex-direction: column; align-items: flex-start; }
+  .ctl__lab, .ctl__sep { display: none; }
   .ctl__in { gap: .7rem; }
-  .ctl__pages { width: 100%; justify-content: center; order: -1; }
-  .ctl__pages button { flex: 1; padding: .5rem .3rem; font-size: .66rem; }
+  .seg button { padding: .5rem .7rem; font-size: .72rem; }
+  .proc__i { border-right: 0; border-bottom: 1px solid var(--hair); }
 }
 
+.rv { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.3,1); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation: none !important; transition: none !important; } .rv { opacity:1; transform:none; } }
+@media (hover: none) { .card:hover .card__m img, .cat:hover img { transform: none; } }
+.page { display: none; } .page.on { display: block; }
 
-:root { --drawer-bg: #121212; --tabbar-bg: rgba(10,10,10,.97); }
-
-/* ═══════════════════════════════════════════════════════════
-   NAVEGACIÓN MÓVIL
-   Hamburguesa + drawer lateral + barra inferior (thumb zone)
-   ═══════════════════════════════════════════════════════════ */
-
-/* --- Botón hamburguesa --- */
-.burger {
-  display: none;
-  width: 48px; height: 48px;
-  align-items: center; justify-content: center;
-  background: none; border: 0; cursor: pointer;
-  color: var(--ink); padding: 0;
-}
-.burger span {
-  display: block; width: 22px; height: 2px;
-  background: currentColor; position: relative;
-  transition: background .2s;
-}
-.burger span::before,
-.burger span::after {
-  content: ''; position: absolute; left: 0;
-  width: 22px; height: 2px; background: currentColor;
-  transition: transform .28s ease, top .28s ease;
-}
-.burger span::before { top: -7px; }
-.burger span::after  { top: 7px; }
-.burger[aria-expanded="true"] span { background: transparent; }
-.burger[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
-.burger[aria-expanded="true"] span::after  { top: 0; transform: rotate(-45deg); }
-.burger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-/* --- Fondo oscuro --- */
-.scrim {
-  position: fixed; inset: 0; z-index: 1100;
-  background: rgba(0,0,0,.6);
-  opacity: 0; visibility: hidden;
-  transition: opacity .3s ease, visibility .3s ease;
-  backdrop-filter: blur(2px);
-}
-.scrim.open { opacity: 1; visibility: visible; }
-
-/* --- Drawer lateral --- */
-.drawer {
-  position: fixed; top: 0; bottom: 0; left: 0; z-index: 1200;
-  width: min(88vw, 400px);
-  background: var(--drawer-bg);
-  transform: translateX(-100%);
-  transition: transform .32s cubic-bezier(.32,.72,0,1);
-  display: flex; flex-direction: column;
-  overscroll-behavior: contain;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  box-shadow: 4px 0 32px rgba(0,0,0,.5);
-}
-.drawer.open { transform: translateX(0); }
-
-.drawer__top {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1.1rem 1.25rem;
-  border-bottom: 1px solid var(--line-soft, rgba(255,255,255,.1));
-  flex-shrink: 0;
-}
-.drawer__close {
-  width: 44px; height: 44px; background: none; border: 0;
-  color: var(--ink); font-size: 1.6rem; cursor: pointer; line-height: 1;
-  display: flex; align-items: center; justify-content: center;
-}
-.drawer__close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-.drawer__body { flex: 1; overflow-y: auto; padding: .5rem 0 1.5rem; }
-
-.drawer__link {
-  display: flex; align-items: center; justify-content: space-between;
-  min-height: 54px;
-  padding: .85rem 1.25rem;
-  color: var(--ink); text-decoration: none;
-  font-size: 1.05rem; font-weight: 500;
-  border-bottom: 1px solid var(--line-soft, rgba(255,255,255,.07));
-}
-.drawer__link:active { background: rgba(255,255,255,.06); }
-.drawer__link span { color: var(--ink-mute); font-size: .85rem; }
-
-.drawer__sub {
-  padding: .5rem 1.25rem .5rem 2rem;
-  display: grid; gap: 2px;
-}
-.drawer__sub a {
-  display: flex; align-items: center; min-height: 46px;
-  color: var(--ink-mute); text-decoration: none; font-size: .95rem;
-}
-.drawer__sub a:active { color: var(--accent); }
-
-.drawer__head {
-  padding: 1.4rem 1.25rem .5rem;
-  font-size: .7rem; font-weight: 700; letter-spacing: .2em;
-  text-transform: uppercase; color: var(--accent);
-}
-.drawer__foot {
-  padding: 1.2rem 1.25rem;
-  border-top: 1px solid var(--line-soft, rgba(255,255,255,.1));
-  display: grid; gap: .6rem; flex-shrink: 0;
-}
-.drawer__wa {
-  display: flex; align-items: center; gap: .6rem; min-height: 48px;
-  color: var(--accent); text-decoration: none; font-weight: 700; font-size: 1rem;
-}
-
-/* --- Barra inferior (thumb zone) --- */
-.tabbar {
-  display: none;
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
-  background: var(--tabbar-bg);
-  border-top: 1px solid var(--line-soft, rgba(255,255,255,.12));
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-.tabbar__in { display: grid; grid-template-columns: repeat(4, 1fr); }
-.tabbar a {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 3px; min-height: 56px; padding: .4rem .2rem;
-  color: var(--ink-mute); text-decoration: none;
-  font-size: .68rem; font-weight: 600; letter-spacing: .04em;
-}
-.tabbar a svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.6; }
-.tabbar a[aria-current="page"] { color: var(--accent); }
-.tabbar a:active { color: var(--accent); }
-.tabbar__badge {
-  position: absolute; transform: translate(11px, -9px);
-  background: var(--accent); color: #000;
-  font-size: .6rem; font-weight: 800;
-  min-width: 16px; height: 16px; border-radius: 8px;
-  display: grid; place-items: center; padding: 0 3px;
-}
-
-/* --- Activación en móvil/tablet --- */
-@media (max-width: 1000px) {
-  .burger { display: flex; }
-  .tabbar { display: block; }
-  body { padding-bottom: 56px; }   /* espacio para la barra inferior */
-}
-@media (min-width: 1001px) {
-  .drawer, .scrim { display: none; }
-}
-
-/* Bloquea el scroll del fondo con el drawer abierto */
-body.nav-open { overflow: hidden; }
-
-/* ═══════════ LEGIBILIDAD MÓVIL (base 16px, sin auto-zoom en iOS) ═══════════ */
-@media (max-width: 620px) {
-  body { font-size: 16px; line-height: 1.6; }
-  input, select, textarea { font-size: 16px; }   /* evita el zoom automático de iOS */
-
-  .card__name, .card__n { font-size: 1rem; line-height: 1.35; }
-  .card__price b, .card__p b { font-size: 1.15rem; }
-  .card__price s, .card__p s { font-size: .95rem; }
-  .card__stars, .card__r { font-size: .88rem; }
-  .card__badge, .tag { font-size: .78rem; padding: .32rem .6rem; }
-
-  .eyebrow, .kicker { font-size: .78rem; letter-spacing: .18em; }
-  .sec-head p, .hero__lead, .hero__sub { font-size: 1rem; }
-  .trust small, .strip small { font-size: .92rem; }
-  .trust b, .strip b { font-size: .95rem; }
-
-  .drawer__link { font-size: 1.08rem; }
-  .foot-grid a, .fg a { font-size: 1rem; }
-  .foot-grid h4, .fg h4 { font-size: .82rem; }
-
-  details.acc summary, details.ac summary { font-size: .92rem; }
-  details.acc p, details.ac p { font-size: 1rem; line-height: 1.6; }
-
-  .opt { font-size: 1rem; min-height: 48px; padding: .8rem 1.3rem; }
-  .chip { font-size: .88rem; min-height: 44px; }
-  .btn { font-size: .88rem; min-height: 50px; }
-
-  .pdp__trust div, .tgrid div { font-size: .92rem; }
-  .pdp__trust b, .tgrid b { font-size: .92rem; }
-  .msi { font-size: .98rem; }
-  .ugc__user, .ugc__u { font-size: .82rem; }
-  .cat__label span, .cat__t span { font-size: .8rem; }
-  .announce { font-size: .78rem; }
-}
-
-
-/* ═══════════ Safe areas + offset dinámico de la barra ═══════════ */
-.ctl {
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-left: env(safe-area-inset-left, 0px);
-  padding-right: env(safe-area-inset-right, 0px);
-}
-.wrap {
-  padding-left: env(safe-area-inset-left, 0px);
-  padding-right: env(safe-area-inset-right, 0px);
-}
-footer { padding-bottom: max(2rem, env(safe-area-inset-bottom, 0px)); }
-
-/* El contenido arranca bajo la barra fija, cuya altura se mide en JS.
-   Sin esto, la barra tapa el header y la hamburguesa deja de responder. */
-body { padding-top: var(--ctl-h, 56px); }
-.announce, .ticker { margin-top: 0 !important; }
-
-/* El header sticky debe quedar por debajo de la barra de preview */
-.head, .hd { position: relative; z-index: 1; }
-
-
-/* Enlaces "Ver todo" de cabecera de seccion: area tactil completa */
+/* Controles del preview: area tactil comoda en movil */
 @media (pointer: coarse) {
-  .sh a, .sec-head a {
-    display: inline-flex; align-items: center;
-    min-height: 44px; padding-block: .3rem;
-  }
+  .seg button { min-height: 44px; }
+  .tones button { width: 36px; height: 36px; }
+  .ctl__lab { font-size: .7rem; }
 }
 
 </style>
 
 <div class="ctl">
   <div class="ctl__in">
-    <div class="ctl__grp">
-      <div class="ctl__pages">
-        <button data-page="p-home" aria-pressed="true">Home</button>
-        <button data-page="p-prod" aria-pressed="false">Producto</button>
-        <button data-page="p-coll" aria-pressed="false">Colecci&oacute;n</button>
+    <div class="seg" id="pages">
+      <button data-p="home" aria-pressed="true">Home</button>
+      <button data-p="prod" aria-pressed="false">Producto</button>
+      <button data-p="coll" aria-pressed="false">Colección</button>
+    </div>
+    <div class="ctl__sep"></div>
+    <div class="ctl__g">
+      <span class="ctl__lab">Acento</span>
+      <div class="tones" id="tones">
+        <button class="t-oro" data-t="oro" aria-pressed="true" title="Oro clásico" aria-label="Oro clásico"></button>
+        <button class="t-ambar" data-t="ambar" aria-pressed="false" title="Ámbar cálido" aria-label="Ámbar cálido"></button>
+        <button class="t-tinta" data-t="tinta" aria-pressed="false" title="Tinta" aria-label="Tinta"></button>
       </div>
     </div>
     <div class="ctl__sep"></div>
-    <div class="ctl__grp">
-      <span class="ctl__lab">Color</span>
-      <div class="ctl__sw">
-        <button class="p-oro"   data-p="oro"   aria-pressed="true"  title="Oro Real"          aria-label="Paleta Oro Real"></button>
-        <button class="p-onix"  data-p="onix"  aria-pressed="false" title="&Oacute;nix &amp; Champagne" aria-label="Paleta Onix y Champagne"></button>
-        <button class="p-cacao" data-p="cacao" aria-pressed="false" title="Cacao &amp; Oro Rosa"   aria-label="Paleta Cacao y Oro Rosa"></button>
-      </div>
-    </div>
-    <div class="ctl__sep"></div>
-    <div class="ctl__grp">
-      <span class="ctl__lab">Fuente</span>
-      <div class="ctl__fonts">
-        <button data-f="black" aria-pressed="true" style="font-family:'Archivo Black','Arial Black','Helvetica Neue',Impact,sans-serif;">Black</button>
-        <button data-f="cond" aria-pressed="false" style="font-family:'Oswald','Bebas Neue','Haettenschweiler','Impact',sans-serif;">Cond</button>
-        <button data-f="mono" aria-pressed="false" style="font-family:'Space Mono','Courier New',ui-monospace,monospace;">Mono</button>
+    <div class="ctl__g">
+      <span class="ctl__lab">Letra</span>
+      <div class="seg" id="fonts">
+        <button data-f="clara" aria-pressed="true">Clara</button>
+        <button data-f="solida" aria-pressed="false">Sólida</button>
+        <button data-f="tecnica" aria-pressed="false">Técnica</button>
       </div>
     </div>
   </div>
 </div>
 
+<div class="top"><div class="wrap top__in">
+  <span><b>Envío gratis</b> desde $600</span>
+  <span>Entrega <b>2–4 días</b></span>
+  <span><b>30 días</b> de garantía</span>
+  <span><b>12 MSI</b> con Mercado Pago</span>
+</div></div>
 
-<header class="wrap hd">
-  <div class="logo">Rey<span>Joyero</span></div>
-  <nav class="mnav">
-    <a href="#">Oro 18k</a><a href="#">Plata</a><a href="#">Paquetes</a><a href="#">Personalizados</a><a href="#">Relojes</a><a href="#">Más vendidos</a>
-  </nav>
-  <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><span></span></button>
-  <div class="hd__r"><span>Buscar</span><span>Cuenta</span><button class="bag">Bolsa · 0</button></div>
+<header class="hd">
+  <div class="wrap hd__in">
+    <button class="ico burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="logo" href="#">Rey<em>Joyero</em></a>
+    <nav class="nav"><a href="#">Oro 18k</a><a href="#">Plata</a><a href="#">Paquetes</a><a href="#">Personalizados</a><a href="#">Relojes</a><a href="#">Más vendidos</a></nav>
+    <div class="hd__a">
+      <button class="ico" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="ico" aria-label="Cuenta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg></button>
+      <button class="ico" aria-label="Bolsa"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></button>
+    </div>
+  </div>
 </header>
 
-<!-- ════════════════════ HOME ════════════════════ -->
-<main class="page on" id="p-home">
+<!-- ═══ HOME ═══ -->
+<main class="page on" id="home">
   <div class="hero">
     <div class="wrap hero__in">
       <div class="hero__l">
-        <span class="kicker">Oro laminado · Baño 18k · Envíos a todo México</span>
-        <h1>Calibre<span class="out">18 quilates</span></h1>
-        <p class="hero__sub">Cadenas, pulsos y dijes con baño de oro real sobre acero inoxidable. Ni se destiñen ni te manchan la piel.</p>
+        <span class="kick">Oro laminado · Baño 18k</span>
+        <h1>Oro que <em>aguanta</em> el uso diario</h1>
+        <p class="hero__p">Cadenas, pulsos y dijes con baño de oro de 18 quilates sobre acero inoxidable. No se destiñen ni manchan la piel.</p>
         <div class="hero__cta">
           <a class="btn" href="#">Ver catálogo</a>
           <a class="btn btn--o" href="#">Paquetes desde $899</a>
         </div>
       </div>
       <div class="hero__r">
-        <img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/A_realistic_male_model_wearing_the_existing_gold_C-1772147016700.png?width=900" alt="Modelo con cadena de oro laminado">
-        <div class="hero__stat">
-          <div><b>+10K</b><small>Clientes</small></div>
-          <div><b>4.8★</b><small>Calificación</small></div>
-          <div><b>30d</b><small>Garantía</small></div>
+        <img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/A_realistic_male_model_wearing_the_existing_gold_C-1772147016700.png?width=1200" alt="Hombre con cadena de oro laminado 18k" fetchpriority="high">
+        <div class="hero__meta">
+          <div><b class="num">+10,000</b><span>Clientes</span></div>
+          <div><b class="num">4.8</b><span>Calificación</span></div>
+          <div><b class="num">30</b><span>Días garantía</span></div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="wrap"><div class="strip">
-    <div><b>Envío gratis</b><small>Desde $600 en todo México</small></div>
-    <div><b>2–4 días</b><small>Con número de rastreo</small></div>
-    <div><b>12 MSI</b><small>Con Mercado Pago</small></div>
-    <div><b>30 días</b><small>Devolución garantizada</small></div>
+  <div class="vals"><div class="vals__t">
+    <span>Baño de oro 18k</span><span>Acero inoxidable</span><span>Hipoalergénico</span><span>Estuche incluido</span><span>Envío gratis desde $600</span>
+    <span>Baño de oro 18k</span><span>Acero inoxidable</span><span>Hipoalergénico</span><span>Estuche incluido</span><span>Envío gratis desde $600</span>
   </div></div>
 
-  <section class="wrap">
-    <div class="sh"><div><span class="kicker">Top ventas</span><h2>Los que más salen</h2></div><a href="#">Ver todo →</a></div>
+  <section class="wrap rv">
+    <div class="sh">
+      <div><span class="kick">Lo más vendido</span><h2>Las que más salen</h2></div>
+      <div class="sh__r"><a href="#">Ver las 30 cadenas →</a></div>
+    </div>
     <div class="grid">
-      <a class="card" href="#"><div class="card__m"><span class="tag">−13%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=600" alt="Cadena Cartier"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Cartier</div><div class="card__p"><b>$699</b><s>$800</s></div><div class="card__r">★★★★★ <span>(25)</span></div></div></a>
-      <a class="card" href="#"><div class="card__m"><span class="tag">−33%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/C9756FBF-C5F1-4096-B9B8-96906DFC6FCD.jpg?width=600" alt="Cadena Barbada"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Barbada</div><div class="card__p"><b>$599</b><s>$900</s></div><div class="card__r">★★★★★ <span>(41)</span></div></div></a>
-      <a class="card" href="#"><div class="card__m"><span class="tag tag--new">Nuevo</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/4ADF0103-4481-4130-A73F-B8E299BCA229.jpg?width=600" alt="Cadena Tejido Bizantino"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Tejido Bizantino</div><div class="card__p"><b>$899</b></div><div class="card__r">★★★★★ <span>(18)</span></div></div></a>
-      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/EC6FA291-3B37-45DA-81EA-D596D4E9AF14.jpg?width=600" alt="Cadena Mónaco Chain"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Mónaco Chain</div><div class="card__p"><b>$1,800</b></div><div class="card__r">★★★★☆ <span>(12)</span></div></div></a>
+      <a class="card" href="#"><div class="card__m"><span class="tag">−13%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=700" alt="Cadena Cartier" loading="lazy"></div><div class="card__t">Cadena Cartier</div><div class="card__r"><i>★★★★★</i> <span class="num">4.9 (25)</span></div><div class="card__p"><b class="num">$699</b><s class="num">$800</s></div><div class="card__v"><span>50 cm</span><span>60 cm</span><span>70 cm</span></div></a>
+      <a class="card" href="#"><div class="card__m"><span class="tag">−33%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/C9756FBF-C5F1-4096-B9B8-96906DFC6FCD.jpg?width=700" alt="Cadena Barbada" loading="lazy"></div><div class="card__t">Cadena Barbada</div><div class="card__r"><i>★★★★★</i> <span class="num">4.8 (41)</span></div><div class="card__p"><b class="num">$599</b><s class="num">$900</s></div><div class="card__v"><span>50 cm</span><span>60 cm</span></div></a>
+      <div class="ed-tile">
+        <img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/Professional_commercial_jewelry_product_photograph-1772212821976.png?width=700" alt="Detalle del baño de oro" loading="lazy">
+        <div class="ed-tile__c"><h3>18k, no "tono oro"</h3><p>El grosor del baño y la base de acero son la diferencia entre años y semanas.</p><a href="#">Cómo lo hacemos →</a></div>
+      </div>
+      <a class="card" href="#"><div class="card__m"><span class="tag tag--n">Nuevo</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/4ADF0103-4481-4130-A73F-B8E299BCA229.jpg?width=700" alt="Cadena Tejido Bizantino" loading="lazy"></div><div class="card__t">Cadena Tejido Bizantino</div><div class="card__r"><i>★★★★★</i> <span class="num">5.0 (18)</span></div><div class="card__p"><b class="num">$899</b></div><div class="card__v"><span>Talla única</span></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/5F55815F-888E-435C-B5A0-6160C0C5223F.jpg?width=700" alt="Cadena Torzal Delgada" loading="lazy"></div><div class="card__t">Cadena Torzal Delgada</div><div class="card__r"><i>★★★★★</i> <span class="num">4.9 (33)</span></div><div class="card__p"><b class="num">$599</b></div><div class="card__v"><span>50 cm</span><span>60 cm</span></div></a>
+      <a class="card" href="#"><div class="card__m"><span class="tag">−10%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/el-rey-joyero-cadena-pulsera-oro.jpg?width=700" alt="Paquete Cartier" loading="lazy"></div><div class="card__t">Paquete Cartier Pulso y Cadena</div><div class="card__r"><i>★★★★★</i> <span class="num">4.9 (14)</span></div><div class="card__p"><b class="num">$899</b><s class="num">$1,000</s></div><div class="card__v"><span>Set completo</span></div></a>
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="sh"><div><span class="kicker">Explora</span><h2>Nuestras colecciones</h2></div><a href="#">Ver todo</a></div>
-    <div class="tabnav"><button data-tab="tb-cad" aria-pressed="true">Cadenas</button><button data-tab="tb-paq" aria-pressed="false">Paquetes</button><button data-tab="tb-pul" aria-pressed="false">Pulsos</button></div><div class="tabpane on" id="tb-cad"><div class="grid"><a class="card" href="#"><div class="card__m"><span class="tag">-13%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=600" alt="Cadena Cartier"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Cartier</div><div class="card__p"><b>$699</b><s>$800</s></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(25)</span></div></div></a><a class="card" href="#"><div class="card__m"><span class="tag">-33%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/C9756FBF-C5F1-4096-B9B8-96906DFC6FCD.jpg?width=600" alt="Cadena Barbada"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Barbada</div><div class="card__p"><b>$599</b><s>$900</s></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(41)</span></div></div></a><a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/5F55815F-888E-435C-B5A0-6160C0C5223F.jpg?width=600" alt="Cadena Torzal Delgada"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Torzal Delgada</div><div class="card__p"><b>$599</b></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(33)</span></div></div></a><a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/4ADF0103-4481-4130-A73F-B8E299BCA229.jpg?width=600" alt="Cadena Tejido Bizantino"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Tejido Bizantino</div><div class="card__p"><b>$899</b></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(18)</span></div></div></a></div></div><div class="tabpane" id="tb-paq"><div class="grid"><a class="card" href="#"><div class="card__m"><span class="tag">-10%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/el-rey-joyero-cadena-pulsera-oro.jpg?width=600" alt="Paquete Cartier Pulso y Cadena"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Paquete Cartier Pulso y Cadena</div><div class="card__p"><b>$899</b><s>$1,000</s></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(14)</span></div></div></a><a class="card" href="#"><div class="card__m"><span class="tag">-25%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/Gemini_Generated_Image_95jkl395jkl395jk.jpg?width=600" alt="Paquete Barbado Cadena y Pulso"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Paquete Barbado Cadena y Pulso</div><div class="card__p"><b>$899</b><s>$1,200</s></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(9)</span></div></div></a><a class="card" href="#"><div class="card__m"><span class="tag">-13%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/el-rey-joyero-cadena-pulsera-figaro-oro.jpg?width=600" alt="Paquete Figaro Premium"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Paquete Figaro Premium</div><div class="card__p"><b>$1,299</b><s>$1,500</s></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(7)</span></div></div></a><a class="card" href="#"><div class="card__m"><span class="tag">-10%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/el-rey-joyero-set-cadena-pulsera-cubana-oro.jpg?width=600" alt="Paquete Monaco Cubano"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Paquete Monaco Cubano</div><div class="card__p"><b>$1,799</b><s>$2,000</s></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(5)</span></div></div></a></div></div><div class="tabpane" id="tb-pul"><div class="grid"><a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/Gemini_Generated_Image_gkvle1gkvle1gkvl_2b19dfda-9450-4fac-bbfe-1f5bc344ad6d.png?width=600" alt="Pulso Cartier"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Pulso Cartier</div><div class="card__p"><b>$499</b></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(21)</span></div></div></a><a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/0C90ABEB-BB23-4169-ABB2-0C0F66910E2D.jpg?width=600" alt="Pulso Barbado"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Pulso Barbado</div><div class="card__p"><b>$499</b></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(17)</span></div></div></a><a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/2A60B915-85B0-41DC-9BA4-FA65CEDED2AF.jpg?width=600" alt="Pulso Torzal"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Pulso Torzal</div><div class="card__p"><b>$549</b></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(12)</span></div></div></a><a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/54E172A7-AA21-45D8-9740-12538D536493.jpg?width=600" alt="Pulso Cubano Premium"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Pulso Cubano Premium</div><div class="card__p"><b>$699</b></div><div class="card__r">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(8)</span></div></div></a></div></div>
-  </section>
-
-  <section class="wrap" style="padding-top:0">
-    <div class="sh"><div><span class="kicker">Categorías</span><h2>Elige tu estilo</h2></div></div>
+  <section class="wrap rv" style="padding-top:0">
+    <div class="sh"><div><span class="kick">Categorías</span><h2>Por tipo de pieza</h2></div></div>
     <div class="cats">
-      <a class="cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/653F6B2A-4C09-4A19-8130-3BC27DD405F9.webp?width=800" alt="Cadenas"><div class="cat__t"><span>30 piezas</span><h3>Cadenas</h3></div></a>
-      <a class="cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/Gemini_Generated_Image_gkvle1gkvle1gkvl_2b19dfda-9450-4fac-bbfe-1f5bc344ad6d.png?width=600" alt="Pulsos"><div class="cat__t"><span>32 piezas</span><h3>Pulsos</h3></div></a>
-      <a class="cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/58685E19-58E4-4564-9C77-A98BE4E04E7A.jpg?width=600" alt="Dijes"><div class="cat__t"><span>15 piezas</span><h3>Dijes</h3></div></a>
-      <a class="cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/AD998A0C-3B6D-4622-9F5C-CF610F804339.jpg?width=600" alt="Paquetes"><div class="cat__t"><span>10 paquetes</span><h3>Paquetes</h3></div></a>
-      <a class="cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/Professional_commercial_jewelry_product_photograph-1772212821976.png?width=600" alt="Plata"><div class="cat__t"><span>7 piezas</span><h3>Plata</h3></div></a>
+      <a class="cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/653F6B2A-4C09-4A19-8130-3BC27DD405F9.webp?width=800" alt="Cadenas" loading="lazy"><div class="cat__l"><h3>Cadenas</h3><span class="num">30 piezas · desde $599</span></div></a>
+      <a class="cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/Gemini_Generated_Image_gkvle1gkvle1gkvl_2b19dfda-9450-4fac-bbfe-1f5bc344ad6d.png?width=800" alt="Pulsos" loading="lazy"><div class="cat__l"><h3>Pulsos</h3><span class="num">32 piezas · desde $499</span></div></a>
+      <a class="cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/58685E19-58E4-4564-9C77-A98BE4E04E7A.jpg?width=800" alt="Dijes" loading="lazy"><div class="cat__l"><h3>Dijes</h3><span class="num">15 piezas · desde $699</span></div></a>
+      <a class="cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/AD998A0C-3B6D-4622-9F5C-CF610F804339.jpg?width=800" alt="Paquetes" loading="lazy"><div class="cat__l"><h3>Paquetes</h3><span class="num">10 sets · ahorra 25%</span></div></a>
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="sh"><div><span class="kicker">Sin filtros</span><h2>Así se ve puesto</h2></div><a href="#">Ver más →</a></div>
-    <div class="ugc-row">
-      <div class="ugc"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/023512F9-B06F-4F79-AE9E-C3F5ABE1E782.jpg?width=400" alt="Cliente 1"><div class="ugc__ov"><i>▶</i></div><span class="ugc__u">@carlos_mx</span></div>
-      <div class="ugc"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/0C90ABEB-BB23-4169-ABB2-0C0F66910E2D.jpg?width=400" alt="Cliente 2"><div class="ugc__ov"><i>▶</i></div><span class="ugc__u">@luis.gdl</span></div>
-      <div class="ugc"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/2A60B915-85B0-41DC-9BA4-FA65CEDED2AF.jpg?width=400" alt="Cliente 3"><div class="ugc__ov"><i>▶</i></div><span class="ugc__u">@el_toro99</span></div>
-      <div class="ugc"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/54E172A7-AA21-45D8-9740-12538D536493.jpg?width=400" alt="Cliente 4"><div class="ugc__ov"><i>▶</i></div><span class="ugc__u">@memo_rdz</span></div>
-      <div class="ugc"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/6B2B69FE-BBD2-4E0F-B964-C7F70CD71CEB.jpg?width=400" alt="Cliente 5"><div class="ugc__ov"><i>▶</i></div><span class="ugc__u">@jr_monterrey</span></div>
+  <section class="proc rv">
+    <div class="wrap">
+      <div class="sh" style="border-bottom-color:var(--hair)"><div><span class="kick">Cómo compras</span><h2>De la tienda a tu cuello</h2></div></div>
+      <div class="proc__g">
+        <div class="proc__i"><div class="proc__n num">01</div><b>Elige tu pieza</b><p>Cadena, pulso, dije o un paquete completo con descuento.</p></div>
+        <div class="proc__i"><div class="proc__n num">02</div><b>Paga como quieras</b><p>Tarjeta, efectivo o hasta 12 meses sin intereses con Mercado Pago.</p></div>
+        <div class="proc__i"><div class="proc__n num">03</div><b>Recíbela en 2–4 días</b><p>Envío gratis desde $600, con número de rastreo.</p></div>
+        <div class="proc__i"><div class="proc__n num">04</div><b>30 días para decidir</b><p>Si no te convence, la devuelves sin preguntas.</p></div>
+      </div>
     </div>
   </section>
 
-  <section class="wrap" style="padding-top:0">
-    <div class="sh"><div><span class="kicker">Compara</span><h2>Por qué el nuestro dura</h2></div></div>
-    <div class="vs">
-      <div class="vs__row vs__head"><div>Característica</div><div>Rey Joyero</div><div>Bisutería común</div></div>
-      <div class="vs__row"><div>Baño de oro</div><div class="yes">18 quilates</div><div class="no">10k o "tono oro"</div></div>
-      <div class="vs__row"><div>Metal base</div><div class="yes">Acero inoxidable</div><div class="no">Cobre o aleación</div></div>
-      <div class="vs__row"><div>Mancha la piel</div><div class="yes">No</div><div class="no">Sí, marca verde</div></div>
-      <div class="vs__row"><div>Broche</div><div class="yes">Mosquetón reforzado</div><div class="no">Broche simple</div></div>
-      <div class="vs__row"><div>Garantía</div><div class="yes">30 días</div><div class="no">Sin garantía</div></div>
-      <div class="vs__row"><div>Estuche</div><div class="yes">Incluido</div><div class="no">Bolsa de plástico</div></div>
+  <section class="wrap rv">
+    <div class="sh"><div><span class="kick">+10,000 clientes</span><h2>Lo que dicen</h2></div><div class="sh__r"><a href="#">Ver todas →</a></div></div>
+    <div class="revs">
+      <div class="rev"><div class="rev__s">★★★★★</div><p>Ya llevo 8 meses usándola diario, me baño con ella y no se le ha caído el color. Vale cada peso.</p><div class="rev__a"><b>Carlos M.</b> · <span class="rev__v">✓ Verificada</span></div></div>
+      <div class="rev"><div class="rev__s">★★★★★</div><p>Llegó en 3 días y el estuche está bien padre para regalo. Se la di a mi hermano y quedó encantado.</p><div class="rev__a"><b>Luis G.</b> · <span class="rev__v">✓ Verificada</span></div></div>
+      <div class="rev"><div class="rev__s">★★★★★</div><p>Compré el paquete de cadena y pulso. Se ve igual que el oro de verdad y no me irrita la piel.</p><div class="rev__a"><b>Memo R.</b> · <span class="rev__v">✓ Verificada</span></div></div>
     </div>
   </section>
 </main>
 
-<!-- ════════════════════ PRODUCTO ════════════════════ -->
-<main class="page" id="p-prod">
-  <div class="wrap" style="padding-top:2.5rem">
+<!-- ═══ PRODUCTO ═══ -->
+<main class="page" id="prod">
+  <div class="wrap">
     <div class="pdp">
-      <div class="pdp__gal">
-        <div class="pdp__hero"><img id="pm" src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=900" alt="Cadena Cartier oro laminado 18k"></div>
-        <div class="pdp__strip">
-          <img class="on" src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=240" data-f="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=900" alt="Vista 1">
-          <img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/023512F9-B06F-4F79-AE9E-C3F5ABE1E782.jpg?width=240" data-f="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/023512F9-B06F-4F79-AE9E-C3F5ABE1E782.jpg?width=900" alt="Vista 2">
-          <img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/0C90ABEB-BB23-4169-ABB2-0C0F66910E2D.jpg?width=240" data-f="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/0C90ABEB-BB23-4169-ABB2-0C0F66910E2D.jpg?width=900" alt="Vista 3">
-          <img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/A_realistic_male_model_wearing_the_existing_gold_C-1772147016700.png?width=240" data-f="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/A_realistic_male_model_wearing_the_existing_gold_C-1772147016700.png?width=900" alt="Vista 4">
+      <div class="gal">
+        <div class="gal__t" id="thumbs">
+          <button class="on" data-f="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=1000"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=200" alt="Vista 1"></button>
+          <button data-f="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/023512F9-B06F-4F79-AE9E-C3F5ABE1E782.jpg?width=1000"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/023512F9-B06F-4F79-AE9E-C3F5ABE1E782.jpg?width=200" alt="Vista 2"></button>
+          <button data-f="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/0C90ABEB-BB23-4169-ABB2-0C0F66910E2D.jpg?width=1000"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/0C90ABEB-BB23-4169-ABB2-0C0F66910E2D.jpg?width=200" alt="Vista 3"></button>
+          <button data-f="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/A_realistic_male_model_wearing_the_existing_gold_C-1772147016700.png?width=1000"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/A_realistic_male_model_wearing_the_existing_gold_C-1772147016700.png?width=200" alt="Puesta"></button>
         </div>
+        <div class="gal__m"><img id="galmain" src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=1000" alt="Cadena Cartier oro laminado 18k"></div>
       </div>
-      <div class="pdp__info">
-        <span class="kicker">Oro laminado · Baño 18k</span>
+      <div class="pinf">
+        <span class="kick">Oro laminado · Baño 18k</span>
         <h1>Cadena Cartier</h1>
-        <div class="rate">★★★★★ <span>25 reseñas verificadas</span></div>
-        <div class="price"><b>$699</b><s>$800</s><em>Ahorras $101</em></div>
-
-        <div class="ol">Tamaño</div>
-        <div class="opts">
+        <div class="prat"><i>★★★★★</i> <span class="num">4.9</span> · <a href="#">25 reseñas verificadas</a></div>
+        <div class="ppr"><b class="num">$699</b><s class="num">$800</s><em>Ahorras $101</em></div>
+        <p class="ptax">Precio en MXN, impuestos incluidos.</p>
+        <div class="ol"><span>Largo</span><a href="#">Guía de tallas</a></div>
+        <div class="opts" id="sizes">
           <button class="opt" aria-pressed="true">50 cm</button>
           <button class="opt" aria-pressed="false">60 cm</button>
           <button class="opt" aria-pressed="false">70 cm</button>
         </div>
-
         <div class="buy">
-          <button class="btn btn--w">Agregar a la bolsa · $699</button>
+          <button class="btn btn--w">Agregar a la bolsa · <span class="num">$699</span></button>
           <button class="btn btn--o btn--w">Comprar ahora</button>
         </div>
-
-        <div class="msi"><span style="font-size:1.3rem">💳</span><span>Hasta <b>12 meses sin intereses</b> con Mercado Pago. También sin tarjeta de crédito.</span></div>
-
-        <div class="tgrid">
-          <div><b>Envío gratis</b>Entrega en 2–4 días</div>
-          <div><b>30 días</b>Devolución sin preguntas</div>
+        <div class="msi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><path d="M4 7h16v11H4z"/><path d="M4 11h16"/></svg><span>Hasta <b>12 meses sin intereses</b> con Mercado Pago.</span></div>
+        <div class="ptr">
+          <div><b>Envío gratis</b>Entrega 2–4 días</div>
+          <div><b>30 días</b>Para devolver</div>
           <div><b>Hipoalergénico</b>No mancha la piel</div>
           <div><b>Estuche</b>Incluido de regalo</div>
         </div>
-
-        <div style="margin-top:1.8rem">
-          <details class="ac" open><summary>Descripción</summary><p>Cadena tejido cartier con baño de oro de 18 quilates sobre base de acero inoxidable. Eslabones planos de 7 mm con broche de mosquetón reforzado. Conserva el brillo con el uso diario.</p></details>
-          <details class="ac"><summary>Material y medidas</summary><p>Baño de oro 18k · Base de acero inoxidable · Ancho 7 mm · Largos: 50, 60 y 70 cm · Broche de mosquetón.</p></details>
-          <details class="ac"><summary>Cuidados</summary><p>Evita perfumes, cloro y productos de limpieza. Retírala antes de bañarte. Limpia con paño seco. Guárdala en su estuche.</p></details>
-          <details class="ac"><summary>Envíos y devoluciones</summary><p>Envío gratis desde $600. Entrega de 2 a 4 días hábiles en todo México con rastreo. Devolución dentro de 30 días.</p></details>
+        <div style="margin-top:2rem">
+          <details class="ac" open><summary>Descripción</summary><p>Cadena tejido cartier con baño de oro de 18 quilates sobre base de acero inoxidable. Eslabones planos de 7 mm con broche de mosquetón reforzado.</p></details>
+          <details class="ac"><summary>Material y medidas</summary><p>Baño de oro 18k · Base de acero inoxidable · Ancho 7 mm · Largos: 50, 60 y 70 cm.</p></details>
+          <details class="ac"><summary>Cuidados</summary><p>Evita perfumes, cloro y productos de limpieza. Retírala antes de nadar. Limpia con paño seco.</p></details>
+          <details class="ac"><summary>Envíos y devoluciones</summary><p>Envío gratis desde $600. Entrega de 2 a 4 días hábiles con rastreo. Devolución dentro de 30 días.</p></details>
         </div>
       </div>
     </div>
   </div>
 
-  <section class="wrap">
-    <div class="sh"><div><span class="kicker">Completa el look</span><h2>Va bien con</h2></div></div>
+  <section class="wrap rv">
+    <div class="sh"><div><span class="kick">Compara</span><h2>Por qué el nuestro dura más</h2></div></div>
+    <div class="vs"><div class="vs__sc"><table>
+      <thead><tr><th>Característica</th><th>Rey Joyero</th><th>Bisutería común</th></tr></thead>
+      <tbody>
+        <tr><td>Baño de oro</td><td class="y">18 quilates</td><td class="n">10k o "tono oro"</td></tr>
+        <tr><td>Metal base</td><td class="y">Acero inoxidable</td><td class="n">Cobre o aleación</td></tr>
+        <tr><td>Mancha la piel</td><td class="y">No</td><td class="n">Sí, marca verde</td></tr>
+        <tr><td>Broche</td><td class="y">Mosquetón reforzado</td><td class="n">Broche simple</td></tr>
+        <tr><td>Garantía</td><td class="y">30 días</td><td class="n">Sin garantía</td></tr>
+        <tr><td>Estuche</td><td class="y">Incluido</td><td class="n">Bolsa de plástico</td></tr>
+      </tbody>
+    </table></div></div>
+  </section>
+
+  <section class="wrap rv" style="padding-top:0">
+    <div class="sh"><div><span class="kick">Completa el look</span><h2>Va bien con</h2></div></div>
     <div class="grid">
-      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/49BC6636-08E6-4B47-B795-C9739FA7F875.jpg?width=600" alt="Dije Cruz Corona"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Dije Cruz Corona</div><div class="card__p"><b>$699</b></div></div></a>
-      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/58685E19-58E4-4564-9C77-A98BE4E04E7A.jpg?width=600" alt="Dije San Judas"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Dije San Judas Adiamantado</div><div class="card__p"><b>$699</b></div></div></a>
-      <a class="card" href="#"><div class="card__m"><span class="tag">−10%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/el-rey-joyero-cadena-pulsera-oro.jpg?width=600" alt="Paquete Cartier"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Paquete Cartier Pulso y Cadena</div><div class="card__p"><b>$899</b><s>$1,000</s></div></div></a>
-      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/261279D6-0007-44A8-A18D-AA5F5CB3B5DA.jpg?width=600" alt="Dije Baraja Rey"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Dije Baraja Rey</div><div class="card__p"><b>$799</b></div></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/49BC6636-08E6-4B47-B795-C9739FA7F875.jpg?width=700" alt="Dije Cruz Corona" loading="lazy"></div><div class="card__t">Dije Cruz Corona</div><div class="card__p"><b class="num">$699</b></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/58685E19-58E4-4564-9C77-A98BE4E04E7A.jpg?width=700" alt="Dije San Judas" loading="lazy"></div><div class="card__t">Dije San Judas Adiamantado</div><div class="card__p"><b class="num">$699</b></div></a>
+      <a class="card" href="#"><div class="card__m"><span class="tag">−10%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/el-rey-joyero-cadena-pulsera-oro.jpg?width=700" alt="Paquete Cartier" loading="lazy"></div><div class="card__t">Paquete Cartier Pulso y Cadena</div><div class="card__p"><b class="num">$899</b><s class="num">$1,000</s></div></a>
     </div>
   </section>
 </main>
 
-<!-- ════════════════════ COLECCIÓN ════════════════════ -->
-<main class="page" id="p-coll">
+<!-- ═══ COLECCIÓN ═══ -->
+<main class="page" id="coll">
   <div class="wrap ch">
-    <span class="kicker">30 piezas · Oro laminado 18k</span>
+    <span class="kick">Oro laminado · Baño 18k</span>
     <h1>Cadenas</h1>
-    <p>Tejidos clásicos en baño de oro 18k sobre acero inoxidable. Todas incluyen estuche y garantía de 30 días.</p>
+    <p>Tejidos clásicos en baño de oro 18k sobre acero inoxidable. Todas incluyen estuche y 30 días de garantía.</p>
   </div>
-  <div class="wrap fbar">
+  <div class="wrap fb">
     <div class="chips">
-      <button class="chip" aria-pressed="true">Todas</button>
+      <button class="chip" aria-pressed="true">Todas <span class="num">(30)</span></button>
       <button class="chip" aria-pressed="false">Delgadas</button>
       <button class="chip" aria-pressed="false">Gruesas</button>
       <button class="chip" aria-pressed="false">En oferta</button>
@@ -951,255 +535,126 @@ body { padding-top: var(--ctl-h, 56px); }
     </div>
     <div class="chips"><button class="chip">Más vendidas ▾</button></div>
   </div>
-  <section class="wrap" style="padding-top:1.6rem">
+  <section class="wrap" style="padding-top:1.8rem">
     <div class="grid">
-      <a class="card" href="#"><div class="card__m"><span class="tag">−13%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=600" alt="Cadena Cartier"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Cartier</div><div class="card__p"><b>$699</b><s>$800</s></div><div class="card__r">★★★★★ <span>(25)</span></div></div></a>
-      <a class="card" href="#"><div class="card__m"><span class="tag">−33%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/C9756FBF-C5F1-4096-B9B8-96906DFC6FCD.jpg?width=600" alt="Cadena Barbada"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Barbada</div><div class="card__p"><b>$599</b><s>$900</s></div><div class="card__r">★★★★★ <span>(41)</span></div></div></a>
-      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/5F55815F-888E-435C-B5A0-6160C0C5223F.jpg?width=600" alt="Cadena Torzal Delgada"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Torzal Delgada</div><div class="card__p"><b>$599</b></div><div class="card__r">★★★★★ <span>(33)</span></div></div></a>
-      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/45D11F02-8D16-40E0-BACA-D80A3013F527.jpg?width=600" alt="Cadena Torzal Gruesa"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Torzal Gruesa</div><div class="card__p"><b>$750</b></div><div class="card__r">★★★★☆ <span>(15)</span></div></div></a>
-      <a class="card" href="#"><div class="card__m"><span class="tag tag--new">Nuevo</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/4ADF0103-4481-4130-A73F-B8E299BCA229.jpg?width=600" alt="Cadena Tejido Bizantino"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Tejido Bizantino</div><div class="card__p"><b>$899</b></div><div class="card__r">★★★★★ <span>(18)</span></div></div></a>
-      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/406321CD-4697-4E03-BD94-BE7C043B075C.jpg?width=600" alt="Cadena Mónaco Cubana"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Mónaco Cubana</div><div class="card__p"><b>$1,200</b></div><div class="card__r">★★★★★ <span>(9)</span></div></div></a>
-      <a class="card" href="#"><div class="card__m"><span class="tag">−20%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/3F5D5C6D-4557-4766-8427-CFD34D2E7B36.jpg?width=600" alt="Cadena Mónaco Delgada"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Mónaco Delgada</div><div class="card__p"><b>$799</b><s>$1,000</s></div><div class="card__r">★★★★☆ <span>(11)</span></div></div></a>
-      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/EC6FA291-3B37-45DA-81EA-D596D4E9AF14.jpg?width=600" alt="Cadena Mónaco Chain"><button class="qadd">Agregar</button></div><div class="card__b"><div class="card__n">Cadena Mónaco Chain</div><div class="card__p"><b>$1,800</b></div><div class="card__r">★★★★★ <span>(12)</span></div></div></a>
+      <a class="card" href="#"><div class="card__m"><span class="tag">−13%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/39AE4B99-3233-487E-8B8F-29FCC4B024BE_24f9b203-83a8-4f01-9add-fb87cda5733b.jpg?width=700" alt="Cadena Cartier" loading="lazy"></div><div class="card__t">Cadena Cartier</div><div class="card__r"><i>★★★★★</i> <span class="num">4.9 (25)</span></div><div class="card__p"><b class="num">$699</b><s class="num">$800</s></div><div class="card__v"><span>50</span><span>60</span><span>70 cm</span></div></a>
+      <a class="card" href="#"><div class="card__m"><span class="tag">−33%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/C9756FBF-C5F1-4096-B9B8-96906DFC6FCD.jpg?width=700" alt="Cadena Barbada" loading="lazy"></div><div class="card__t">Cadena Barbada</div><div class="card__r"><i>★★★★★</i> <span class="num">4.8 (41)</span></div><div class="card__p"><b class="num">$599</b><s class="num">$900</s></div><div class="card__v"><span>50</span><span>60 cm</span></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/5F55815F-888E-435C-B5A0-6160C0C5223F.jpg?width=700" alt="Cadena Torzal Delgada" loading="lazy"></div><div class="card__t">Cadena Torzal Delgada</div><div class="card__r"><i>★★★★★</i> <span class="num">4.9 (33)</span></div><div class="card__p"><b class="num">$599</b></div><div class="card__v"><span>50</span><span>60 cm</span></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/45D11F02-8D16-40E0-BACA-D80A3013F527.jpg?width=700" alt="Cadena Torzal Gruesa" loading="lazy"></div><div class="card__t">Cadena Torzal Gruesa</div><div class="card__r"><i>★★★★☆</i> <span class="num">4.7 (15)</span></div><div class="card__p"><b class="num">$750</b></div><div class="card__v"><span>60</span><span>80 cm</span></div></a>
+      <a class="card" href="#"><div class="card__m"><span class="tag tag--n">Nuevo</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/4ADF0103-4481-4130-A73F-B8E299BCA229.jpg?width=700" alt="Cadena Tejido Bizantino" loading="lazy"></div><div class="card__t">Cadena Tejido Bizantino</div><div class="card__r"><i>★★★★★</i> <span class="num">5.0 (18)</span></div><div class="card__p"><b class="num">$899</b></div><div class="card__v"><span>Talla única</span></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/406321CD-4697-4E03-BD94-BE7C043B075C.jpg?width=700" alt="Cadena Mónaco Cubana" loading="lazy"></div><div class="card__t">Cadena Mónaco Cubana</div><div class="card__r"><i>★★★★★</i> <span class="num">4.9 (9)</span></div><div class="card__p"><b class="num">$1,200</b></div><div class="card__v"><span>50</span><span>60 cm</span></div></a>
+      <a class="card" href="#"><div class="card__m"><span class="tag">−20%</span><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/3F5D5C6D-4557-4766-8427-CFD34D2E7B36.jpg?width=700" alt="Cadena Mónaco Delgada" loading="lazy"></div><div class="card__t">Cadena Mónaco Delgada</div><div class="card__r"><i>★★★★☆</i> <span class="num">4.6 (11)</span></div><div class="card__p"><b class="num">$799</b><s class="num">$1,000</s></div><div class="card__v"><span>Talla única</span></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/EC6FA291-3B37-45DA-81EA-D596D4E9AF14.jpg?width=700" alt="Cadena Mónaco Chain" loading="lazy"></div><div class="card__t">Cadena Mónaco Chain</div><div class="card__r"><i>★★★★☆</i> <span class="num">4.6 (12)</span></div><div class="card__p"><b class="num">$1,800</b></div><div class="card__v"><span>Talla única</span></div></a>
+      <a class="card" href="#"><div class="card__m"><img src="https://cdn.shopify.com/s/files/1/0660/6061/5835/files/261279D6-0007-44A8-A18D-AA5F5CB3B5DA.jpg?width=700" alt="Dije Baraja Rey" loading="lazy"></div><div class="card__t">Dije Baraja Rey</div><div class="card__r"><i>★★★★★</i> <span class="num">4.8 (7)</span></div><div class="card__p"><b class="num">$799</b></div><div class="card__v"><span>Talla única</span></div></a>
     </div>
   </section>
 </main>
 
-
-<!-- ══════════ NAVEGACIÓN MÓVIL ══════════ -->
-<div class="scrim" data-scrim hidden></div>
-
-<nav class="drawer" id="drawer" aria-label="Menú principal" aria-hidden="true">
-  <div class="drawer__top">
-    <div class="drawer__brand"><div class="logo" style="font-size:1.1rem">Rey<span>Joyero</span></div></div>
-    <button class="drawer__close" data-close aria-label="Cerrar menú">&times;</button>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Menú" aria-hidden="true">
+  <div class="drawer__h">
+    <span class="logo">Rey<em>Joyero</em></span>
+    <button class="ico" id="dclose" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="drawer__body">
-    <div class="drawer__head">Oro laminado y baño 18k</div>
-    <div class="drawer__sub">
-      <a href="#">Cadenas <span>30</span></a>
-      <a href="#">Pulsos <span>32</span></a>
-      <a href="#">Dijes <span>15</span></a>
-      <a href="#">Cadenas gruesas <span>5</span></a>
-      <a href="#">Van Cleef <span>14</span></a>
-      <a href="#">Paquetes pulso y cadena <span>10</span></a>
+  <div class="drawer__b">
+    <div class="drawer__g">Oro laminado y baño 18k</div>
+    <div class="drawer__s">
+      <a href="#">Cadenas <span class="num">30</span></a><a href="#">Pulsos <span class="num">32</span></a>
+      <a href="#">Dijes <span class="num">15</span></a><a href="#">Cadenas gruesas <span class="num">5</span></a>
+      <a href="#">Van Cleef <span class="num">14</span></a><a href="#">Paquetes pulso y cadena <span class="num">10</span></a>
     </div>
-
-    <div class="drawer__head">Plata</div>
-    <div class="drawer__sub">
-      <a href="#">Cadenas de plata <span>7</span></a>
-      <a href="#">Pulsos de plata <span>6</span></a>
-    </div>
-
-    <div class="drawer__head">Paquetes</div>
-    <div class="drawer__sub">
-      <a href="#">Paquetes cadena y dije <span>17</span></a>
-      <a href="#">Kit 3 en 1 <span>7</span></a>
-    </div>
-
-    <a class="drawer__link" href="#">Personalizados</a>
-    <a class="drawer__link" href="#">Relojes</a>
-    <a class="drawer__link" href="#">Más vendidos</a>
-    <a class="drawer__link" href="#">Nosotros</a>
-    <a class="drawer__link" href="#">Contáctanos</a>
+    <div class="drawer__g">Plata</div>
+    <div class="drawer__s"><a href="#">Cadenas de plata <span class="num">7</span></a><a href="#">Pulsos de plata <span class="num">6</span></a></div>
+    <div class="drawer__g">Paquetes</div>
+    <div class="drawer__s"><a href="#">Paquetes cadena y dije <span class="num">17</span></a><a href="#">Kit 3 en 1 <span class="num">7</span></a></div>
+    <a class="drawer__l" href="#">Personalizados</a>
+    <a class="drawer__l" href="#">Relojes</a>
+    <a class="drawer__l" href="#">Más vendidos</a>
+    <a class="drawer__l" href="#">Nosotros</a>
+    <a class="drawer__l" href="#">Contáctanos</a>
   </div>
-  <div class="drawer__foot">
-    <a class="drawer__wa" href="#">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.3c-.1.1-.2.3 0 .5l.9 1.4c.6.7 1.1 1 1.4 1.1.2.1.4.1.5 0l.7-.8c.2-.2.3-.2.5-.1l2 .9c.2.1.4.2.4.3.1.2.1.6 0 1Z"/></svg>
-      WhatsApp 33 1151 2137
-    </a>
-    <div style="display:flex;gap:1.2rem">
-      <a href="#" style="color:var(--ink-mute);text-decoration:none;font-size:.92rem;min-height:44px;display:flex;align-items:center">Instagram</a>
-      <a href="#" style="color:var(--ink-mute);text-decoration:none;font-size:.92rem;min-height:44px;display:flex;align-items:center">TikTok</a>
-      <a href="#" style="color:var(--ink-mute);text-decoration:none;font-size:.92rem;min-height:44px;display:flex;align-items:center">Facebook</a>
-    </div>
-  </div>
-</nav>
-
-<nav class="tabbar" aria-label="Accesos rápidos">
-  <div class="tabbar__in">
-    <a href="#" aria-current="page">
-      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg>
-      Inicio
-    </a>
-    <a href="#">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      Buscar
-    </a>
-    <a href="#">
-      <svg viewBox="0 0 24 24"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-      Bolsa
-    </a>
-    <a href="#">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>
-      Cuenta
-    </a>
-  </div>
+  <div class="drawer__f"><a href="#"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Z"/></svg> WhatsApp 33 1151 2137</a></div>
 </nav>
 
 <footer>
   <div class="wrap fg">
     <div>
-      <div class="flogo">Rey<span>Joyero</span></div>
-      <p style="color:var(--ink-mute);font-size:.86rem;max-width:34ch">Joyería en oro laminado 18k para hombre. Enviamos a todo México.</p>
+      <div class="logo" style="margin-bottom:.8rem">Rey<em>Joyero</em></div>
+      <p style="color:var(--ink-2);font-size:.92rem;max-width:34ch">Joyería en oro laminado 18k para hombre. Enviamos a todo México.</p>
     </div>
-    <div><h4>Tienda</h4><ul>
-      <li><a href="#">Cadenas</a></li><li><a href="#">Pulsos</a></li><li><a href="#">Dijes</a></li>
-      <li><a href="#">Cadenas Gruesas</a></li><li><a href="#">Van Cleef</a></li><li><a href="#">Paquetes</a></li>
-      <li><a href="#">Plata</a></li><li><a href="#">Personalizados</a></li><li><a href="#">Relojes</a></li><li><a href="#">Más vendidos</a></li>
-    </ul></div>
-    <div><h4>Información</h4><ul>
-      <li><a href="#">Nosotros</a></li>
-      <li><a href="#">Contáctanos</a></li>
-      <li><a href="#">Blog</a></li>
-      <li><a href="#">Politicas de envio</a></li>
-      <li><a href="#">Politicas de reembolso</a></li>
-      <li><a href="#">Politicas de privacidad</a></li>
-      <li><a href="#">Términos de servicio</a></li>
-    </ul></div>
-    <div><h4>Contacto</h4><ul>
-      <li><a class="wa" href="#">WhatsApp 33 1151 2137</a></li>
-      <li><a href="#">Instagram @elreyjoyero</a></li>
-      <li><a href="#">TikTok @elreyjoyero</a></li>
-      <li><a href="#">Facebook @elreyjoyero</a></li>
-    </ul></div>
+    <div><h4>Tienda</h4><ul><li><a href="#">Cadenas</a></li><li><a href="#">Pulsos</a></li><li><a href="#">Dijes</a></li><li><a href="#">Cadenas gruesas</a></li><li><a href="#">Van Cleef</a></li><li><a href="#">Paquetes</a></li><li><a href="#">Plata</a></li><li><a href="#">Personalizados</a></li><li><a href="#">Relojes</a></li><li><a href="#">Más vendidos</a></li></ul></div>
+    <div><h4>Información</h4><ul><li><a href="#">Nosotros</a></li><li><a href="#">Contáctanos</a></li><li><a href="#">Blog</a></li><li><a href="#">Politicas de envio</a></li><li><a href="#">Politicas de reembolso</a></li><li><a href="#">Politicas de privacidad</a></li><li><a href="#">Términos de servicio</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a class="fwa" href="#">WhatsApp 33 1151 2137</a></li><li><a href="#">Instagram @elreyjoyero</a></li><li><a href="#">TikTok @elreyjoyero</a></li><li><a href="#">Facebook @elreyjoyero</a></li></ul></div>
   </div>
-  <div class="wrap fb"><span>© 2026 El Rey Joyero</span><span>Politicas de privacidad · Términos de servicio · Politicas de envio · Politicas de reembolso</span></div>
+  <div class="wrap fbot">
+    <span>© 2026 El Rey Joyero</span>
+    <span>Politicas de privacidad · Términos de servicio · Politicas de envio</span>
+  </div>
 </footer>
 
 <script>
+(function(){ const c=document.querySelector('.ctl');
+  const m=()=>document.documentElement.style.setProperty('--ctl-h', c.offsetHeight+'px');
+  m(); if(window.ResizeObserver) new ResizeObserver(m).observe(c); addEventListener('resize',m,{passive:true}); })();
 
-// ── Altura real de la barra de control ───────────────
-// La barra envuelve en pantallas chicas y cambia de alto; medimos en vivo
-// para que nunca tape el header ni la hamburguesa.
-(function() {
-  const ctl = document.querySelector('.ctl');
-  if (!ctl) return;
-  const medir = () => {
-    document.documentElement.style.setProperty('--ctl-h', ctl.offsetHeight + 'px');
-  };
-  medir();
-  if (window.ResizeObserver) new ResizeObserver(medir).observe(ctl);
-  window.addEventListener('resize', medir, { passive: true });
-  window.addEventListener('orientationchange', medir);
-})();
-
-
-// ── Navegación móvil ─────────────────────────────────
-(function() {
-  const burger = document.querySelector('.burger');
-  const drawer = document.getElementById('drawer');
-  const scrim  = document.querySelector('[data-scrim]');
-  const cerrar = document.querySelector('[data-close]');
-  if (!burger || !drawer || !scrim) return;
-
-  let ultimoFoco = null;
-
-  function abrir() {
-    ultimoFoco = document.activeElement;
-    drawer.classList.add('open');
-    scrim.classList.add('open');
-    scrim.hidden = false;
-    burger.setAttribute('aria-expanded', 'true');
-    drawer.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('nav-open');
-    const primero = drawer.querySelector('a, button');
-    if (primero) primero.focus();
-  }
-
-  function cerrarNav() {
-    drawer.classList.remove('open');
-    scrim.classList.remove('open');
-    burger.setAttribute('aria-expanded', 'false');
-    drawer.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('nav-open');
-    setTimeout(() => { scrim.hidden = true; }, 300);
-    if (ultimoFoco) ultimoFoco.focus();
-  }
-
-  burger.addEventListener('click', () => {
-    drawer.classList.contains('open') ? cerrarNav() : abrir();
-  });
-  scrim.addEventListener('click', cerrarNav);
-  if (cerrar) cerrar.addEventListener('click', cerrarNav);
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer.classList.contains('open')) cerrarNav();
-  });
-
-  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', cerrarNav));
-
-  // cierra al pasar a escritorio
-  window.matchMedia('(min-width: 1001px)').addEventListener('change', (e) => {
-    if (e.matches && drawer.classList.contains('open')) cerrarNav();
-  });
-})();
-
-
-// ── Tipografias intercambiables ──
-var FUENTES = {
-  black: { d: "'Archivo Black','Arial Black','Helvetica Neue',Impact,sans-serif", b: "'Barlow','Roboto Condensed','Segoe UI',system-ui,sans-serif" },
-  cond: { d: "'Oswald','Bebas Neue','Haettenschweiler','Impact',sans-serif", b: "'Inter','Segoe UI',system-ui,-apple-system,sans-serif" },
-  mono: { d: "'Space Mono','Courier New',ui-monospace,monospace", b: "'IBM Plex Sans','Segoe UI',system-ui,sans-serif" }
+const FUENTES = {
+  clara:   { d:"'Inter',-apple-system,'Segoe UI',system-ui,sans-serif", b:"'Inter',-apple-system,'Segoe UI',system-ui,sans-serif", n:"'Inter',-apple-system,'Segoe UI',system-ui,sans-serif", t:"-.035em", w:"750" },
+  solida:  { d:"'Archivo','Arial Black','Helvetica Neue',Impact,sans-serif", b:"'Roboto Condensed','Arial Narrow','Segoe UI',sans-serif", n:"'Archivo','Arial Black',sans-serif", t:"-.045em", w:"800" },
+  tecnica: { d:"'Space Grotesk','Trebuchet MS','Segoe UI',sans-serif", b:"'IBM Plex Sans','Segoe UI',system-ui,sans-serif", n:"'Space Mono','Courier New',ui-monospace,monospace", t:"-.02em", w:"600" }
 };
-document.querySelectorAll('.ctl__fonts button').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    document.querySelectorAll('.ctl__fonts button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
-    btn.setAttribute('aria-pressed','true');
-    var f = FUENTES[btn.dataset.f];
-    document.documentElement.style.setProperty('--font-display', f.d);
-    document.documentElement.style.setProperty('--font-body', f.b);
-  });
-});
+document.querySelectorAll('#fonts button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#fonts button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  const f=FUENTES[b.dataset.f], r=document.documentElement.style;
+  r.setProperty('--f-display',f.d); r.setProperty('--f-body',f.b); r.setProperty('--f-num',f.n);
+  r.setProperty('--tr',f.t); r.setProperty('--wd',f.w);
+}));
+document.querySelectorAll('#tones button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#tones button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  document.documentElement.setAttribute('data-tone', b.dataset.t);
+}));
+document.querySelectorAll('#pages button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#pages button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById(b.dataset.p).classList.add('on');
+  scrollTo({top:0,behavior:'smooth'}); requestAnimationFrame(revelar);
+}));
+document.querySelectorAll('#sizes .opt').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#sizes .opt').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true'); }));
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+  b.parentElement.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true'); }));
+document.querySelectorAll('#thumbs button').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('#thumbs button').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on'); document.getElementById('galmain').src=t.dataset.f; }));
 
-// ── Paletas ──
-document.querySelectorAll('.ctl__sw button').forEach(function(b) {
-  b.addEventListener('click', function() {
-    document.querySelectorAll('.ctl__sw button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
-    b.setAttribute('aria-pressed','true');
-    document.documentElement.setAttribute('data-palette', b.dataset.p);
-  });
-});
+(function(){
+  const b=document.getElementById('burger'), d=document.getElementById('drawer'),
+        s=document.getElementById('scrim'), c=document.getElementById('dclose');
+  let prev=null;
+  const abrir=()=>{ prev=document.activeElement; d.classList.add('open'); s.hidden=false;
+    requestAnimationFrame(()=>s.classList.add('open'));
+    b.setAttribute('aria-expanded','true'); d.setAttribute('aria-hidden','false');
+    document.body.classList.add('locked'); (d.querySelector('a,button')||d).focus(); };
+  const cerrar=()=>{ d.classList.remove('open'); s.classList.remove('open');
+    b.setAttribute('aria-expanded','false'); d.setAttribute('aria-hidden','true');
+    document.body.classList.remove('locked'); setTimeout(()=>s.hidden=true,300); if(prev) prev.focus(); };
+  b.addEventListener('click',()=>d.classList.contains('open')?cerrar():abrir());
+  s.addEventListener('click',cerrar); c.addEventListener('click',cerrar);
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&d.classList.contains('open')) cerrar(); });
+  d.querySelectorAll('a').forEach(a=>a.addEventListener('click',cerrar));
+})();
 
-// ── Paginas ──
-document.querySelectorAll('.ctl__pages button').forEach(function(b) {
-  b.addEventListener('click', function() {
-    document.querySelectorAll('.ctl__pages button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
-    b.setAttribute('aria-pressed','true');
-    document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('on'); });
-    document.getElementById(b.dataset.page).classList.add('on');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-});
-
-
-
-function grupo(sel) {
-  document.querySelectorAll(sel).forEach(b => {
-    b.addEventListener('click', () => {
-      b.parentElement.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed','false'));
-      b.setAttribute('aria-pressed','true');
-    });
-  });
+function revelar(){
+  const els=document.querySelectorAll('.page.on .rv:not(.in)');
+  if(!('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); return; }
+  const io=new IntersectionObserver(ents=>{ ents.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); },
+    { rootMargin:'0px 0px -8% 0px', threshold:.08 });
+  els.forEach(e=>io.observe(e));
 }
-grupo('.opt'); grupo('.chip');
-
-document.querySelectorAll('.tabnav button').forEach(function(b) {
-  b.addEventListener('click', function() {
-    b.parentElement.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
-    b.setAttribute('aria-pressed','true');
-    document.querySelectorAll('.tabpane').forEach(function(p){ p.classList.remove('on'); });
-    document.getElementById(b.dataset.tab).classList.add('on');
-  });
-});
-
-document.querySelectorAll('.pdp__strip img').forEach(t => {
-  t.addEventListener('click', () => {
-    document.querySelectorAll('.pdp__strip img').forEach(x => x.classList.remove('on'));
-    t.classList.add('on');
-    document.getElementById('pm').src = t.dataset.f;
-  });
-});
-document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
-document.querySelectorAll('.qadd').forEach(b => b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); }));
+revelar();
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 </script>
